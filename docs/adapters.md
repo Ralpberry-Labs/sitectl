@@ -171,6 +171,11 @@ If the incoming data is an array and the step references `item`/`index`, `fetch`
     [{ fetch: 'https://a.example/top.json' }, { map: { src: 'a', t: '{{ item.title }}' } }],
     [{ fetch: 'https://b.example/top.json' }, { map: { src: 'b', t: '{{ item.name }}' } }],
 ] }                                                     // branches run concurrently, results concatenated
+
+{ parallel: {                                           // named branches -> { stats, latest }
+    stats:  [{ fetch: 'https://api.example/{{ args.pkg }}/stats' }],
+    latest: [{ fetch: 'https://api.example/{{ args.pkg }}/latest' }],
+} }
 ```
 
 ### Browser steps

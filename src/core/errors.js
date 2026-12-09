@@ -66,5 +66,8 @@ export function toSitectlError(err) {
   if (err?.name === 'AbortError' || err?.name === 'TimeoutError') {
     return new TimeoutError(err.message || 'Operation timed out', { cause: err });
   }
-  return new SitectlError(err?.message ?? String(err), { code: 'INTERNAL', exit: EXIT.SOFTWARE, cause: err });
+  // Plain errors may still carry an exit status or code (e.g. thrown from an adapter's run()).
+  const exit = Number.isInteger(err?.exit) && err.exit > 0 && err.exit < 256 ? err.exit : EXIT.SOFTWARE;
+  const code = typeof err?.code === 'string' && /^[A-Z][A-Z0-9_]*$/.test(err.code) ? err.code : 'INTERNAL';
+  return new SitectlError(err?.message ?? String(err), { code, exit, hint: err?.hint, cause: err });
 }

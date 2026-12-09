@@ -1,0 +1,20 @@
+[
+  {
+    "argv": [
+      "airquality",
+      "now",
+      "Delhi"
+    ],
+    "minRows": 1,
+    "columns": [
+      "place",
+      "us_aqi",
+      "level",
+      "european_aqi",
+      "pm2_5",
+      "pm10",
+      "ozone",
+      "no2"
+    ]
+  }
+]

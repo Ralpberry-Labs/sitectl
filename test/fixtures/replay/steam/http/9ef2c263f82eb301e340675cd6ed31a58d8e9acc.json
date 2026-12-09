@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8"
+ },
+ "text": "{\"response\":{\"player_count\":612966,\"result\":1}}"
+}

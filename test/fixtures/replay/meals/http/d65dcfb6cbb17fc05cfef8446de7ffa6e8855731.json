@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://www.themealdb.com/api/json/v1/1/filter.php?i=salmon",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "{\"meals\":[{\"strMeal\":\"Baked salmon with fennel & tomatoes\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/1548772327.jpg\",\"idMeal\":\"52959\",\"strArea\":\"British\",\"strCountry\":\"United Kingdom\"},{\"strMeal\":\"Fish Soup (Ukha)\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/7n8su21699013057.jpg\",\"idMeal\":\"53079\",\"strArea\":\"Russian\",\"strCountry\":\"Russia\"},{\"strMeal\":\"Honey Teriyaki Salmon\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/xxyupu1468262513.jpg\",\"idMeal\":\"52773\",\"strArea\":\"Japanese\",\"strCountry\":\"Japan\"},{\"strMeal\":\"Salmon Avocado Salad\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/1549542994.jpg\",\"idMeal\":\"52960\",\"strArea\":\"British\",\"strCountry\":\"United Kingdom\"},{\"strMeal\":\"Salmon noodle soup\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/ikizdm1763760862.jpg\",\"idMeal\":\"53234\",\"strArea\":\"Vietnamese\",\"strCountry\":\"Vietnam\"},{\"strMeal\":\"Salmon noodle wraps\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/prrirc1763781360.jpg\",\"idMeal\":\"53248\",\"strArea\":\"Vietnamese\",\"strCountry\":\"Vietnam\"},{\"strMeal\":\"Salmon Prawn Risotto\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/xxrxux1503070723.jpg\",\"idMeal\":\"52823\",\"strArea\":\"Italian\",\"strCountry\":\"Italy\"},{\"strMeal\":\"Three Fish Pie\",\"strMealThumb\":\"https:\\/\\/www.themealdb.com\\/images\\/media\\/meals\\/spswqs1511558697.jpg\",\"idMeal\":\"52882\",\"strArea\":\"British\",\"strCountry\":\"United Kingdom\"}]}"
+}

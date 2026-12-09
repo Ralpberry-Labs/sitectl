@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=crispr&retmode=json&retmax=3&sort=relevance",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=UTF-8",
+  "x-ratelimit-remaining": "2"
+ },
+ "text": "{\"header\":{\"type\":\"esearch\",\"version\":\"0.3\"},\"esearchresult\":{\"count\":\"73507\",\"retmax\":\"3\",\"retstart\":\"0\",\"idlist\":[\"25315507\",\"38786024\",\"27699445\"],\"translationset\":[{\"from\":\"crispr\",\"to\":\"\\\"clustered regularly interspaced short palindromic repeats\\\"[MeSH Terms] OR (\\\"clustered\\\"[All Fields] AND \\\"regularly\\\"[All Fields] AND \\\"interspaced\\\"[All Fields] AND \\\"short\\\"[All Fields] AND \\\"palindromic\\\"[All Fields] AND \\\"repeats\\\"[All Fields]) OR \\\"clustered regularly interspaced short palindromic repeats\\\"[All Fields] OR \\\"crispr\\\"[All Fields] OR \\\"crisprs\\\"[All Fields]\"}],\"querytranslation\":\"\\\"clustered regularly interspaced short palindromic repeats\\\"[MeSH Terms] OR (\\\"clustered\\\"[All Fields] AND \\\"regularly\\\"[All Fields] AND \\\"interspaced\\\"[All Fields] AND \\\"short\\\"[All Fields] AND \\\"palindromic\\\"[All Fields] AND \\\"repeats\\\"[All Fields]) OR \\\"clustered regularly interspaced short palindromic repeats\\\"[All Fields] OR \\\"crispr\\\"[All Fields] OR \\\"crisprs\\\"[All Fields]\"}}\n"
+}

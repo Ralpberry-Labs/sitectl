@@ -1,0 +1,59 @@
+[
+  {
+    "argv": [
+      "steam",
+      "search",
+      "portal",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "price",
+      "metascore"
+    ]
+  },
+  {
+    "argv": [
+      "steam",
+      "app",
+      "620"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "type",
+      "developer"
+    ]
+  },
+  {
+    "argv": [
+      "steam",
+      "players",
+      "730"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "players"
+    ]
+  },
+  {
+    "argv": [
+      "steam",
+      "top",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "id",
+      "name",
+      "price"
+    ]
+  }
+]

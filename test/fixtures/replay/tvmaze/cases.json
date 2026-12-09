@@ -1,0 +1,69 @@
+[
+  {
+    "argv": [
+      "tvmaze",
+      "search",
+      "severance",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "year",
+      "status",
+      "network"
+    ]
+  },
+  {
+    "argv": [
+      "tvmaze",
+      "show",
+      "severance"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "status",
+      "premiered",
+      "network"
+    ]
+  },
+  {
+    "argv": [
+      "tvmaze",
+      "episodes",
+      "severance",
+      "--season",
+      "1",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "season",
+      "number",
+      "name",
+      "airdate"
+    ]
+  },
+  {
+    "argv": [
+      "tvmaze",
+      "schedule",
+      "--country",
+      "GB",
+      "--date",
+      "2025-01-06",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "time",
+      "show",
+      "episode",
+      "name"
+    ]
+  }
+]

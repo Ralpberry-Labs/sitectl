@@ -1,0 +1,18 @@
+[
+  {
+    "argv": [
+      "urban",
+      "define",
+      "yeet",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "word",
+      "definition",
+      "example",
+      "up"
+    ]
+  }
+]

@@ -310,6 +310,8 @@ function arith(op, a, b) {
   }
 }
 
+const JS_GLOBAL = /^(?:[A-Z]\w*|globalThis|window|document|console|process|require|eval|parseInt|parseFloat)$/;
+
 function compileNode(node) {
   switch (node.type) {
     case 'lit': { const v = node.value; return () => v; }
@@ -357,9 +359,14 @@ function compileNode(node) {
       if (node.callee.type === 'member') {
         const objFn = compileNode(node.callee.obj);
         const propFn = compileNode(node.callee.prop);
+        const objName = node.callee.obj.type === 'id' ? node.callee.obj.name : null;
         return (s) => {
           const target = objFn(s);
           const name = String(propFn(s));
+          // `Object.keys(x)`, `JSON.parse(x)`...: calling a method on an unknown name is a mistake, not undefined.
+          if (target === undefined && objName && JS_GLOBAL.test(objName) && !(s.locals && Object.hasOwn(s.locals, objName)) && !Object.hasOwn(s.scope, objName)) {
+            throw new ExprError(`Unknown identifier "${objName}" (no JavaScript globals in expressions; try helpers like keys(), values(), parse_json())`);
+          }
           if (BLOCKED_KEYS.has(name)) throw new ExprError(`Access to "${name}" is not allowed`);
           return callMethod(target, name, evalArgs(s));
         };

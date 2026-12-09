@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "duckduckgo",
+      "answer",
+      "rust programming language"
+    ],
+    "minRows": 1,
+    "columns": [
+      "heading",
+      "type",
+      "abstract",
+      "source"
+    ]
+  },
+  {
+    "argv": [
+      "duckduckgo",
+      "related",
+      "python",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "topic",
+      "text",
+      "url"
+    ]
+  }
+]

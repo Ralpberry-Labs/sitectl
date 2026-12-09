@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://www.youtube.com/@Fireship",
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "text": "<html><head><link rel=\"canonical\" href=\"https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA\"></head></html>"
+}

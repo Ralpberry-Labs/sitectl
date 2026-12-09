@@ -5,3 +5,4 @@ coverage/
 *.png
 !docs/**/*.png
 .env
+.claude/

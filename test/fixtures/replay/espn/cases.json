@@ -1,0 +1,50 @@
+[
+  {
+    "argv": [
+      "espn",
+      "scoreboard",
+      "nba",
+      "--date",
+      "20241225"
+    ],
+    "minRows": 1,
+    "columns": [
+      "date",
+      "status",
+      "away",
+      "away_score"
+    ]
+  },
+  {
+    "argv": [
+      "espn",
+      "standings",
+      "nba",
+      "--season",
+      "2024"
+    ],
+    "minRows": 1,
+    "columns": [
+      "group",
+      "team",
+      "wins",
+      "losses"
+    ]
+  },
+  {
+    "argv": [
+      "espn",
+      "news",
+      "nfl",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "published",
+      "headline",
+      "description",
+      "url"
+    ]
+  }
+]

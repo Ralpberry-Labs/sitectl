@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://packagist.org/search.json?q=laravel&per_page=3",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "{\"results\":[{\"name\":\"laravel\\/framework\",\"description\":\"The Laravel Framework.\",\"url\":\"https:\\/\\/packagist.org\\/packages\\/laravel\\/framework\",\"repository\":\"https:\\/\\/github.com\\/laravel\\/framework\",\"downloads\":648504752,\"favers\":35896},{\"name\":\"spatie\\/laravel-permission\",\"description\":\"Permission handling for Laravel 12 and up\",\"url\":\"https:\\/\\/packagist.org\\/packages\\/spatie\\/laravel-permission\",\"repository\":\"https:\\/\\/github.com\\/spatie\\/laravel-permission\",\"downloads\":143677699,\"favers\":13165},{\"name\":\"spatie\\/laravel-activitylog\",\"description\":\"A very simple activity logger to monitor the users of your website or application\",\"url\":\"https:\\/\\/packagist.org\\/packages\\/spatie\\/laravel-activitylog\",\"repository\":\"https:\\/\\/github.com\\/spatie\\/laravel-activitylog\",\"downloads\":77324150,\"favers\":5997}],\"total\":100237,\"next\":\"https:\\/\\/packagist.org\\/search.json?q=laravel\\u0026page=2\\u0026per_page=3\"}"
+}

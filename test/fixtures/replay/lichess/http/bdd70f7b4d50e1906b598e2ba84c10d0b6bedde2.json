@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://lichess.org/api/player/top/3/blitz",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "last-modified": "Wed, 09 Dec 2026 08:59:21 GMT"
+ },
+ "text": "{\"users\":[{\"id\":\"knightcheckshadow\",\"username\":\"KnightCheckShadow\",\"perfs\":{\"blitz\":{\"rating\":3018,\"progress\":42}}},{\"id\":\"asdert9\",\"username\":\"asdert9\",\"perfs\":{\"blitz\":{\"rating\":2998,\"progress\":9}}},{\"id\":\"dr_tiger\",\"username\":\"Dr_Tiger\",\"perfs\":{\"blitz\":{\"rating\":2941,\"progress\":11}},\"title\":\"GM\",\"patron\":true,\"patronColor\":1}]}"
+}

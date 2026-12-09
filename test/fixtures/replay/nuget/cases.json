@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "nuget",
+      "search",
+      "json",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "id",
+      "version",
+      "downloads",
+      "verified"
+    ]
+  },
+  {
+    "argv": [
+      "nuget",
+      "info",
+      "Newtonsoft.Json"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "version",
+      "downloads",
+      "verified"
+    ]
+  }
+]

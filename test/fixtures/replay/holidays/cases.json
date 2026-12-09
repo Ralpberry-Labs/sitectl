@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "holidays",
+      "list",
+      "US",
+      "--year",
+      "2025"
+    ],
+    "minRows": 3,
+    "columns": [
+      "date",
+      "weekday",
+      "name",
+      "local_name",
+      "types",
+      "regions"
+    ]
+  },
+  {
+    "argv": [
+      "holidays",
+      "countries"
+    ],
+    "minRows": 3,
+    "columns": [
+      "code",
+      "name"
+    ]
+  }
+]

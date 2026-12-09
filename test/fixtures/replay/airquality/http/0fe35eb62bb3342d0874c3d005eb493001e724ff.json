@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://geocoding-api.open-meteo.com/v1/search?name=Delhi&count=1&language=en&format=json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"results\":[{\"id\":1273294,\"name\":\"Delhi\",\"latitude\":28.65195,\"longitude\":77.23149,\"elevation\":227.0,\"feature_code\":\"PPLA\",\"country_code\":\"IN\",\"admin1_id\":1273293,\"timezone\":\"Asia/Kolkata\",\"population\":11034555,\"country_id\":1269750,\"country\":\"India\",\"admin1\":\"National Capital Territory of Delhi\"}],\"generationtime_ms\":0.25749207}"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "dns",
+      "lookup",
+      "gmail.com",
+      "--type",
+      "MX"
+    ],
+    "minRows": 3,
+    "columns": [
+      "name",
+      "type",
+      "ttl",
+      "value"
+    ]
+  },
+  {
+    "argv": [
+      "dns",
+      "reverse",
+      "8.8.8.8"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "type",
+      "ttl",
+      "value"
+    ]
+  }
+]

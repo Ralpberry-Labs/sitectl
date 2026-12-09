@@ -1,0 +1,17 @@
+[
+  {
+    "argv": [
+      "apod",
+      "day",
+      "2024-01-01"
+    ],
+    "minRows": 1,
+    "columns": [
+      "date",
+      "title",
+      "image",
+      "explanation",
+      "url"
+    ]
+  }
+]

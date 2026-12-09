@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sitectl — turn any website into a command</title>
+<meta name="description" content="Zero-dependency CLI that turns websites into fast, scriptable commands for you, your scripts and your AI agents. Site adapters, CSS scraping, article to Markdown, Chrome automation, MCP server and HTTP API.">
+<meta property="og:title" content="sitectl — turn any website into a command">
+<meta property="og:description" content="Zero dependencies. Dozens of built-in sites. Scraping, Chrome automation, MCP server and HTTP API for AI agents.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%2339d98a'>&gt;_</text></svg>">
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #11171f; --panel2: #161e28; --line: #223042; --text: #e6edf3; --muted: #8b9bb0;
+    --accent: #39d98a; --accent2: #5cc8ff; --warn: #f5b759;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre, .mono { font-family: var(--mono); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { font: 700 20px var(--mono); color: var(--text); }
+  .logo span { color: var(--accent); }
+  nav .links a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  header.hero { padding: 56px 0 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 26px; max-width: 34em; }
+  .install { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 14px var(--mono); max-width: 520px; }
+  .install code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .install code::before { content: "$ "; color: var(--accent); }
+  button.copy { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 5px 10px; font: 12px var(--sans); cursor: pointer; }
+  button.copy:hover { color: var(--text); border-color: var(--muted); }
+  .badges { display: flex; gap: 18px; margin-top: 22px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  .badges b { color: var(--text); font-weight: 600; }
+  .term { background: #070a0e; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(57, 217, 138, 0.18); }
+  .term .bar { display: flex; gap: 7px; padding: 11px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2b3747; }
+  .term pre { margin: 0; padding: 18px; font-size: 12.5px; line-height: 1.65; overflow-x: auto; color: #c9d4df; min-height: 300px; }
+  .term .p { color: var(--accent); } .term .c { color: var(--muted); } .term .k { color: var(--accent2); } .term .y { color: var(--warn); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 30px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card code { color: var(--accent); font-size: 13px; }
+  .snips { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .snip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .snip .t { padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .snip pre { margin: 0; padding: 14px 16px; font-size: 13px; overflow-x: auto; }
+  .search { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+  .search input { flex: 1; min-width: 240px; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 12px 14px; font: 15px var(--sans); outline: none; }
+  .search input:focus { border-color: var(--accent); }
+  .count { color: var(--muted); font-size: 14px; }
+  .sites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .site { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .site h3 { margin: 0; font: 600 15px var(--mono); display: flex; justify-content: space-between; gap: 8px; }
+  .site h3 small { color: var(--muted); font: 12px var(--sans); }
+  .site p.d { margin: 4px 0 10px; color: var(--muted); font-size: 13.5px; }
+  .cmd { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); padding: 8px 0; cursor: pointer; font: inherit; }
+  .cmd .u { font: 13px var(--mono); color: var(--accent); }
+  .cmd .x { display: block; color: var(--muted); font-size: 13px; }
+  .cmd.open .detail { display: block; }
+  .detail { display: none; margin-top: 8px; font-size: 13px; }
+  .detail table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .detail td { border-top: 1px solid var(--line); padding: 4px 6px 4px 0; vertical-align: top; color: var(--muted); }
+  .detail td:first-child { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+  .detail pre { background: #070a0e; border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; overflow-x: auto; font-size: 12.5px; }
+  .tag { font: 11px var(--sans); color: var(--warn); border: 1px solid #4a3b1e; border-radius: 999px; padding: 0 7px; margin-left: 6px; }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    header.hero, .snips, .sites { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } nav .links a:not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">site<span>ctl</span></div>
+    <div class="links"><a href="#features">Features</a><a href="#agents">Agents</a><a href="#sites">Sites</a><a href="https://github.com/Ralpberry-Labs/sitectl/blob/main/docs/adapters.md">Write an adapter</a><a href="https://github.com/Ralpberry-Labs/sitectl">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Turn any website into a <em>command</em>.</h1>
+      <p class="lede">Typed arguments, clean rows, eight output formats and a JSON contract agents can rely on — for dozens of sites built in, and any other site with one <code>get</code> or <code>read</code>. Zero dependencies.</p>
+      <div class="install"><code id="install">npm install -g github:Ralpberry-Labs/sitectl</code><button class="copy" data-copy="install">Copy</button></div>
+      <div class="badges"><span><b id="n-sites">—</b> sites</span><span><b id="n-cmds">—</b> commands</span><span><b>0</b> dependencies</span><span><b>~25 ms</b> cold start</span></div>
+    </div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre id="demo"></pre></div>
+  </header>
+
+  <section id="features">
+    <h2>Why sitectl</h2>
+    <p class="sub">Small, fast, safe — and it works on sites nobody wrote an adapter for.</p>
+    <div class="grid">
+      <div class="card"><h3>Zero dependencies</h3><p>Pure Node ≥ 22. Its own HTML parser, CSS selector engine, Markdown converter and DevTools client.</p></div>
+      <div class="card"><h3>Fast by default</h3><p>Lazy-loaded adapters, keep-alive HTTP, 16-way concurrent fan-out, request de-duplication and a two-level cache.</p></div>
+      <div class="card"><h3>Safe adapters</h3><p>Templates run in a compiled, sandboxed expression language — no <code>eval</code>, no prototype access, whitelisted helpers only.</p></div>
+      <div class="card"><h3>Any website</h3><p><code>get</code> scrapes with CSS selectors or JSON paths; <code>read</code> turns any article into clean Markdown.</p></div>
+      <div class="card"><h3>Real browser</h3><p>Chrome over CDP with a persistent profile: snapshots with element refs, clicks, typing, screenshots, network capture.</p></div>
+      <div class="card"><h3>Watch &amp; batch</h3><p><code>watch</code> prints only new rows (cron-friendly with <code>--state</code>); <code>--stdin</code> runs a command per input line.</p></div>
+      <div class="card"><h3>Pipes everywhere</h3><p><code>--where</code>, <code>--sort-by</code>, <code>--fields</code>, <code>-o file.csv</code> on every command; table, json, jsonl, csv, tsv, md, yaml, plain.</p></div>
+      <div class="card"><h3>Deterministic</h3><p><code>--record</code> / <code>--replay</code> capture HTTP traffic so pipelines and adapter tests run offline.</p></div>
+      <div class="card"><h3>Heavily tested</h3><p>Hundreds of tests: every module, offline replay tests for every site, and end-to-end runs in a real headless Chrome.</p></div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <h2>Built for AI agents</h2>
+    <p class="sub">Every command is a typed tool with a JSON Schema — over MCP, HTTP, or plain CLI.</p>
+    <div class="snips">
+      <div class="snip"><div class="t">MCP server (Claude Code, Cursor, any client)<button class="copy" data-copy="s1">Copy</button></div><pre id="s1">claude mcp add sitectl -- sitectl mcp
+# browser tools too:
+claude mcp add sitectl -- sitectl mcp --browser</pre></div>
+      <div class="snip"><div class="t">HTTP API<button class="copy" data-copy="s2">Copy</button></div><pre id="s2">sitectl serve --port 7777
+curl 'localhost:7777/api/hackernews/top?limit=5'
+curl 'localhost:7777/api/npm/search?query=react&amp;format=csv'</pre></div>
+      <div class="snip"><div class="t">Strict JSON envelope<button class="copy" data-copy="s3">Copy</button></div><pre id="s3">sitectl --agent github repo nodejs/node
+# {"ok":true,"data":{...},"meta":{"count":1,"ms":412,...}}
+# errors: {"ok":false,"error":{"code":"HTTP_404",...}}</pre></div>
+      <div class="snip"><div class="t">Any page, no adapter<button class="copy" data-copy="s4">Copy</button></div><pre id="s4">sitectl read https://en.wikipedia.org/wiki/Unix
+sitectl get https://news.ycombinator.com --select tr.athing \
+  --pick title='.titleline > a' --pick url='.titleline > a@href'</pre></div>
+    </div>
+  </section>
+
+  <section id="sites">
+    <h2>Built-in sites</h2>
+    <p class="sub">Click a command for its arguments and examples. Missing a site? <a href="https://github.com/Ralpberry-Labs/sitectl/blob/main/docs/adapters.md">Writing an adapter</a> takes minutes.</p>
+    <div class="search"><input id="q" type="search" placeholder="Search sites and commands — e.g. weather, npm, search, rust" autocomplete="off"><span class="count" id="count"></span></div>
+    <div class="sites" id="list"></div>
+  </section>
+
+  <footer>MIT © Ralpberry Labs · <a href="https://github.com/Ralpberry-Labs/sitectl">github.com/Ralpberry-Labs/sitectl</a> · <span id="ver"></span></footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.copy');
+  if (!b) return;
+  e.stopPropagation();
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1200); });
+});
+
+// Terminal demo
+const DEMO = [
+  ['p', '$ sitectl hackernews top --limit 3 --fields title,score'],
+  ['', 'title                                      score\n─────────────────────────────────────────  ─────\nAnneal – Formal verification for Rust…       259\nThe Intel 8087 chip: logarithm algorithms     41\nKodak Revives Microfilm for Long-Term…        75'],
+  ['p', '$ sitectl weather now Tokyo -f yaml'],
+  ['', '<span class="k">place</span>: Tokyo, Japan\n<span class="k">temperature</span>: 9.4\n<span class="k">condition</span>: Partly cloudy'],
+  ['p', '$ cat repos.txt | sitectl github repo --stdin -o repos.csv'],
+  ['c', 'wrote 42 rows to repos.csv (csv)'],
+  ['p', '$ sitectl watch hackernews search "sqlite" --every 300'],
+  ['c', '12:04:31 · 3 new'],
+];
+(async function type() {
+  const el = $('#demo');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = DEMO.map(([c, t]) => (c ? `<span class="${c}">${t}</span>` : t)).join('\n'); return; }
+  let html = '';
+  for (const [cls, text] of DEMO) {
+    if (cls === 'p') {
+      for (let i = 0; i <= text.length; i++) { el.innerHTML = `${html}<span class="p">${esc(text.slice(0, i))}</span>▍`; await new Promise((r) => setTimeout(r, 22)); }
+      html += `<span class="p">${esc(text)}</span>\n`;
+    } else { html += (cls ? `<span class="${cls}">${text}</span>` : text) + '\n'; el.innerHTML = html; await new Promise((r) => setTimeout(r, 450)); }
+  }
+})();
+
+// Catalog
+fetch('catalog.json').then((r) => r.json()).then(({ version, sites }) => {
+  $('#n-sites').textContent = sites.length;
+  $('#n-cmds').textContent = sites.reduce((n, s) => n + s.commands.length, 0);
+  $('#ver').textContent = `v${version}`;
+  const render = () => {
+    const q = $('#q').value.trim().toLowerCase();
+    let shown = 0;
+    $('#list').innerHTML = sites.map((s) => {
+      const siteHit = !q || `${s.site} ${s.title} ${s.domain} ${s.description}`.toLowerCase().includes(q);
+      const cmds = s.commands.filter((c) => siteHit || `${c.name} ${c.description}`.toLowerCase().includes(q));
+      if (!cmds.length) return '';
+      shown += cmds.length;
+      return `<div class="site"><h3>${esc(s.site)}<small>${esc(s.domain)}</small></h3><p class="d">${esc(s.description)}</p>${cmds.map((c) => `
+        <button class="cmd"><span class="u">${esc(c.usage)}</span>${c.browser ? '<span class="tag">browser</span>' : ''}<span class="x">${esc(c.description)}</span>
+          <div class="detail">${c.args.length ? `<table>${c.args.map((a) => `<tr><td>${esc(a.usage)}</td><td>${esc(a.help)}${a.choices ? ` (${a.choices.map(esc).join(' | ')})` : ''}${a.default !== undefined ? ` — default ${esc(JSON.stringify(a.default))}` : ''}</td></tr>`).join('')}</table>` : ''}${c.examples.length ? `<pre>${c.examples.map(esc).join('\n')}</pre>` : ''}</div>
+        </button>`).join('')}</div>`;
+    }).join('');
+    $('#count').textContent = `${shown} command${shown === 1 ? '' : 's'}`;
+  };
+  $('#q').addEventListener('input', render);
+  $('#list').addEventListener('click', (e) => { const c = e.target.closest('.cmd'); if (c && !e.target.closest('pre, table')) c.classList.toggle('open'); });
+  render();
+}).catch(() => { $('#list').textContent = 'Could not load the catalog.'; });
+</script>
+</body>
+</html>

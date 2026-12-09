@@ -1,0 +1,37 @@
+[
+  {
+    "argv": [
+      "iss",
+      "now"
+    ],
+    "minRows": 1,
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "altitude",
+      "velocity",
+      "visibility",
+      "map"
+    ]
+  },
+  {
+    "argv": [
+      "iss",
+      "passes",
+      "--from",
+      "1735689600",
+      "--minutes",
+      "10",
+      "--step",
+      "5"
+    ],
+    "minRows": 3,
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "altitude_km"
+    ]
+  }
+]

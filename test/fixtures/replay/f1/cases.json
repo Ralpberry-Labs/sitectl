@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "f1",
+      "standings",
+      "--season",
+      "2024",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "pos",
+      "name",
+      "team",
+      "points"
+    ]
+  },
+  {
+    "argv": [
+      "f1",
+      "results",
+      "5",
+      "--season",
+      "2024",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "pos",
+      "driver",
+      "team",
+      "grid"
+    ]
+  },
+  {
+    "argv": [
+      "f1",
+      "schedule",
+      "--season",
+      "2024"
+    ],
+    "minRows": 1,
+    "columns": [
+      "round",
+      "race",
+      "circuit",
+      "country"
+    ]
+  }
+]

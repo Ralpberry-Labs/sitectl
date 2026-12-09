@@ -1,0 +1,45 @@
+[
+  {
+    "argv": [
+      "meals",
+      "search",
+      "arrabiata"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "category",
+      "cuisine"
+    ]
+  },
+  {
+    "argv": [
+      "meals",
+      "recipe",
+      "52771"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "category",
+      "cuisine"
+    ]
+  },
+  {
+    "argv": [
+      "meals",
+      "ingredient",
+      "salmon",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "url"
+    ]
+  }
+]

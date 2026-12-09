@@ -1,0 +1,10 @@
+{
+ "method": "POST",
+ "url": "https://graphql.anilist.co/",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "x-ratelimit-remaining": "29"
+ },
+ "text": "{\"data\":{\"Page\":{\"media\":[{\"id\":1,\"title\":{\"romaji\":\"Cowboy Bebop\",\"english\":\"Cowboy Bebop\"},\"format\":\"TV\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":1998,\"startDate\":{\"year\":1998},\"episodes\":26,\"chapters\":null,\"averageScore\":86,\"popularity\":479908,\"genres\":[\"Action\",\"Adventure\",\"Drama\",\"Sci-Fi\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/1\"},{\"id\":5,\"title\":{\"romaji\":\"Cowboy Bebop: Tengoku no Tobira\",\"english\":\"Cowboy Bebop: The Movie - Knockin' on Heaven's Door\"},\"format\":\"MOVIE\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":2001,\"startDate\":{\"year\":2001},\"episodes\":1,\"chapters\":null,\"averageScore\":82,\"popularity\":86302,\"genres\":[\"Action\",\"Drama\",\"Mystery\",\"Sci-Fi\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/5\"},{\"id\":17205,\"title\":{\"romaji\":\"Cowboy Bebop: Ein no Natsuyasumi\",\"english\":\"Ein's Summer Vacation\"},\"format\":\"SPECIAL\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":2012,\"startDate\":{\"year\":2012},\"episodes\":1,\"chapters\":null,\"averageScore\":61,\"popularity\":9210,\"genres\":[\"Adventure\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/17205\"}]}}}"
+}

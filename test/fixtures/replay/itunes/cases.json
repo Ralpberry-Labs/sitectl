@@ -1,0 +1,50 @@
+[
+  {
+    "argv": [
+      "itunes",
+      "search",
+      "bohemian rhapsody",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "artist",
+      "kind",
+      "collection"
+    ]
+  },
+  {
+    "argv": [
+      "itunes",
+      "search",
+      "lex fridman",
+      "--media",
+      "podcast",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "artist",
+      "kind",
+      "collection"
+    ]
+  },
+  {
+    "argv": [
+      "itunes",
+      "app",
+      "284882215"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "seller",
+      "version",
+      "rating"
+    ]
+  }
+]

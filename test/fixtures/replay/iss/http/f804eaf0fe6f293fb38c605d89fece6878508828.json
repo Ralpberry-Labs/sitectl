@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://api.wheretheiss.at/v1/satellites/25544/positions?timestamps=1735689600%2C1735689900%2C1735690200",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "[{\"name\":\"iss\",\"id\":25544,\"latitude\":-27.535077224969,\"longitude\":-69.849727291207,\"altitude\":421.36790259452,\"velocity\":27573.932753236,\"visibility\":\"daylight\",\"footprint\":4514.4161979051,\"timestamp\":1735689600,\"daynum\":2460676.5,\"solar_lat\":-22.998034268594,\"solar_lon\":180.86317204831,\"units\":\"kilometers\"},{\"name\":\"iss\",\"id\":25544,\"latitude\":-12.970916428301,\"longitude\":-57.33870867146,\"altitude\":415.5080234383,\"velocity\":27590.016093448,\"visibility\":\"eclipsed\",\"footprint\":4484.5393301814,\"timestamp\":1735689900,\"daynum\":2460676.5034722,\"solar_lat\":-22.997747251254,\"solar_lon\":179.6135816326,\"units\":\"kilometers\"},{\"name\":\"iss\",\"id\":25544,\"latitude\":2.2684694093747,\"longitude\":-46.37749035095,\"altitude\":411.85690748877,\"velocity\":27602.545462063,\"visibility\":\"eclipsed\",\"footprint\":4465.8008401568,\"timestamp\":1735690200,\"daynum\":2460676.5069444,\"solar_lat\":-22.997460141683,\"solar_lon\":178.36399103336,\"units\":\"kilometers\"}]"
+}

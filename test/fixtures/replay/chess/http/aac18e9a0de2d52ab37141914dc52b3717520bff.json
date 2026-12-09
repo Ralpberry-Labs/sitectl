@@ -1,0 +1,12 @@
+{
+ "method": "GET",
+ "url": "https://api.chess.com/pub/player/hikaru",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"97624977c9ffe7c72cca6befb156a097\"",
+  "last-modified": "Wednesday, 09-Dec-2026 08:58:39 GMT+0000",
+  "link": "<https://api.chess.com/context/Player.jsonld>; rel=\"http://www.w3.org/ns/json-ld#context\"; type=\"application/ld+json\""
+ },
+ "text": "{\"avatar\":\"https://images.chesscomfiles.com/uploads/v1/user/15448422.88c010c1.200x200o.3c5619f5441e.png\",\"player_id\":15448422,\"@id\":\"https://api.chess.com/pub/player/hikaru\",\"url\":\"https://www.chess.com/member/Hikaru\",\"name\":\"Hikaru Nakamura\",\"username\":\"hikaru\",\"title\":\"GM\",\"followers\":1454745,\"country\":\"https://api.chess.com/pub/country/US\",\"location\":\"Florida\",\"last_online\":1796756571,\"joined\":1389043258,\"status\":\"premium\",\"is_streamer\":true,\"twitch_url\":\"https://twitch.tv/gmhikaru\",\"verified\":false,\"league\":\"Legend\",\"streaming_platforms\":[{\"type\":\"twitch\",\"channel_url\":\"https://twitch.tv/gmhikaru\"}]}"
+}

@@ -1,11 +1,12 @@
 import { tokenizeArgv, resolveArgs } from '../core/args.js';
 import { getAdapter, discover } from '../core/registry.js';
 import { UsageError, EXIT } from '../core/errors.js';
-import { execute } from '../core/execute.js';
+import { execute, postProcess } from '../core/execute.js';
+import { mapConcurrent } from '../pipeline/steps.js';
 import { GLOBAL_BOOLEANS, splitGlobals, emit } from '../cli.js';
 import { commandHelp, siteHelp } from './help.js';
 
-const GLOBAL_ALIASES = { f: 'format', v: 'verbose', q: 'quiet', h: 'help' };
+export const GLOBAL_ALIASES = { f: 'format', v: 'verbose', q: 'quiet', h: 'help', o: 'output' };
 
 export function suggest(word, options) {
   const dist = (a, b) => {
@@ -32,22 +33,65 @@ export async function loadCommand(site, name) {
   return { adapter, cmd };
 }
 
-export async function runSiteCommand({ argv, io, o }) {
-  // First pass without adapter knowledge just to find site + command.
+/** Parse argv for `<site> <command> ...` into the command and its resolved args. */
+export async function prepareSiteCommand(argv) {
   const pre = tokenizeArgv(argv, { booleans: new Set(GLOBAL_BOOLEANS), aliases: GLOBAL_ALIASES });
   const [site, name] = pre.positionals;
   const { adapter, cmd } = await loadCommand(site, name);
-  if (!cmd) { io.out(siteHelp(adapter)); return EXIT.OK; }
-
+  if (!cmd) return { adapter };
   const bools = new Set([...GLOBAL_BOOLEANS, ...cmd.args.filter((a) => a.type === 'bool').map((a) => a.name)]);
   const aliases = { ...GLOBAL_ALIASES };
   for (const a of cmd.args) if (a.alias) aliases[a.alias] = a.name;
   const { positionals, flags } = tokenizeArgv(argv, { booleans: bools, aliases });
   const { globals, rest } = splitGlobals(flags);
+  return { adapter, cmd, globals, rest, positionals: positionals.slice(2) };
+}
+
+export async function readStdinLines(io) {
+  const text = io.readStdin ? await io.readStdin() : await new Promise((resolve, reject) => {
+    let buf = '';
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (d) => { buf += d; });
+    process.stdin.on('end', () => resolve(buf));
+    process.stdin.on('error', reject);
+  });
+  return text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+}
+
+export async function runSiteCommand({ argv, io, o }) {
+  const p = await prepareSiteCommand(argv);
+  if (!p.cmd) { io.out(siteHelp(p.adapter)); return EXIT.OK; }
+  const { adapter, cmd, globals, rest, positionals } = p;
   if (globals.help) { io.out(commandHelp(adapter, cmd)); return EXIT.OK; }
-  const args = resolveArgs(cmd.args, positionals.slice(2), rest);
-  const { data, meta } = await execute(cmd, args, { ...o, log: (m) => io.err(`\x1b[2m${m}\x1b[0m`) });
+  const log = (m) => io.err(`\x1b[2m${m}\x1b[0m`);
+  if (o.stdin) return runBatch({ cmd, rest, positionals, io, o, log });
+  const args = resolveArgs(cmd.args, positionals, rest);
+  const { data, meta } = await execute(cmd, args, { ...o, log });
   emit(io, data, o, { columns: cmd.columns, meta });
   if (o.failOnEmpty && Array.isArray(data) && !data.length) return EXIT.EMPTY;
   return EXIT.OK;
+}
+
+/** `--stdin`: run the command once per input line (the line is appended as a positional). */
+async function runBatch({ cmd, rest, positionals, io, o, log }) {
+  const lines = await readStdinLines(io);
+  if (!lines.length) throw new UsageError('--stdin: no input lines');
+  const t0 = performance.now();
+  let failed = 0;
+  const results = await mapConcurrent(lines, Math.min(8, o.concurrency ?? 4), async (line) => {
+    try {
+      const args = resolveArgs(cmd.args, [...positionals, line], rest);
+      const { data } = await execute(cmd, args, { ...o, where: undefined, sort: undefined, head: undefined, log });
+      const rows = Array.isArray(data) ? data : data === null || data === undefined ? [] : [data];
+      return rows.map((r) => (r && typeof r === 'object' && !Array.isArray(r) ? { _input: line, ...r } : { _input: line, value: r }));
+    } catch (e) {
+      failed++;
+      io.err(`${line}: ${e.message}`);
+      return [];
+    }
+  });
+  const data = postProcess(results.flat(), o);
+  const columns = cmd.columns ? ['_input', ...cmd.columns] : undefined;
+  emit(io, data, o, { columns, meta: { site: cmd.site, command: cmd.name, inputs: lines.length, failed, count: data.length, ms: Math.round(performance.now() - t0) } });
+  return failed === lines.length ? EXIT.FAIL : EXIT.OK;
 }

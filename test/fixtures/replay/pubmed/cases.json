@@ -1,0 +1,18 @@
+[
+  {
+    "argv": [
+      "pubmed",
+      "search",
+      "crispr",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "pmid",
+      "title",
+      "authors",
+      "journal"
+    ]
+  }
+]

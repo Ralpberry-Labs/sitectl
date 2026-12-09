@@ -1,0 +1,41 @@
+[
+  {
+    "argv": [
+      "stocks",
+      "quote",
+      "AAPL",
+      "MSFT"
+    ],
+    "minRows": 2,
+    "columns": [
+      "symbol",
+      "name",
+      "price",
+      "change",
+      "change_pct",
+      "day_range",
+      "year_range",
+      "volume"
+    ]
+  },
+  {
+    "argv": [
+      "stocks",
+      "history",
+      "TSLA",
+      "--start",
+      "2024-01-01",
+      "--end",
+      "2024-01-06"
+    ],
+    "minRows": 3,
+    "columns": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ]
+  }
+]

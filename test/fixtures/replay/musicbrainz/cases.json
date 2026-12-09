@@ -1,0 +1,34 @@
+[
+  {
+    "argv": [
+      "musicbrainz",
+      "artist",
+      "radiohead",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "type",
+      "country",
+      "active"
+    ]
+  },
+  {
+    "argv": [
+      "musicbrainz",
+      "releases",
+      "radiohead",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "year",
+      "title",
+      "type",
+      "id"
+    ]
+  }
+]

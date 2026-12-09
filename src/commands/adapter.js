@@ -56,7 +56,12 @@ export function lintAdapter(adapter) {
       const [name] = keys;
       if (!getStep(name)) problems.push(`${where}[${i}]: unknown step "${name}"`);
       if (name === 'filter' && typeof s.filter === 'string') { try { parseExpr(s.filter.replace(/^\{\{|\}\}$/g, '')); } catch (e) { problems.push(`${where}[${i}].filter: ${e.message}`); } }
-      if (name === 'parallel') s.parallel.forEach((b, j) => checkSteps(b, `${where}[${i}].parallel[${j}]`));
+      if (name === 'parallel') {
+        const br = s.parallel;
+        const entries = Array.isArray(br) ? br.map((b, j) => [j, b]) : br && typeof br === 'object' ? Object.entries(br) : null;
+        if (!entries) problems.push(`${where}[${i}]: parallel expects an array of step lists or an object of named step lists`);
+        else for (const [j, b] of entries) if (Array.isArray(b)) checkSteps(b, `${where}[${i}].parallel.${j}`); else problems.push(`${where}[${i}].parallel.${j}: expected a list of steps`);
+      }
       else if (name === 'paginate') checkSteps(s.paginate.steps, `${where}[${i}].paginate.steps`);
       else checkTemplates(s[name], `${where}[${i}].${name}`);
     });
@@ -66,6 +71,7 @@ export function lintAdapter(adapter) {
     if (!cmd.description) problems.push(`${where}: missing description`);
     for (const a of cmd.args) {
       if (RESERVED.has(a.name)) problems.push(`${where}: arg "${a.name}" clashes with a global flag`);
+      if (a.alias && ['f', 'v', 'q', 'h', 'V', 'o'].includes(a.alias)) problems.push(`${where}: alias "-${a.alias}" clashes with a global flag`);
       if (a.type === 'enum' && !a.choices?.length) problems.push(`${where}: enum arg "${a.name}" needs choices`);
       if (a.default !== undefined && a.type === 'enum' && !a.choices?.includes(a.default)) problems.push(`${where}: default of "${a.name}" is not one of its choices`);
     }

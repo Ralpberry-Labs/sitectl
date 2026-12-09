@@ -6,10 +6,12 @@
 
 [![npm-free](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)](package.json)
 [![node](https://img.shields.io/badge/node-%E2%89%A522-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
-[![tests](https://img.shields.io/badge/tests-550%2B%20passing-success?style=flat-square)](#testing)
-[![sites](https://img.shields.io/badge/sites-25-blue?style=flat-square)](#built-in-sites)
+[![tests](https://img.shields.io/badge/tests-700%2B%20passing-success?style=flat-square)](#testing)
+[![sites](https://img.shields.io/badge/sites-69-blue?style=flat-square)](#built-in-sites)
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2?style=flat-square)](#for-ai-agents-mcp)
 [![license](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
+
+<b><a href="https://ralpberry-labs.github.io/sitectl/">Website</a> · <a href="docs/sites.md">All commands</a> · <a href="docs/adapters.md">Write an adapter</a></b>
 
 </div>
 
@@ -38,7 +40,7 @@ sitectl gives every website the same interface: typed arguments, clean rows, eig
 - **Real browser when you need it.** `sitectl browser …` launches a persistent Chrome profile (sign in once with `browser login`) and gives you snapshots with element refs, real mouse/keyboard input, screenshots, cookies and network capture.
 - **Built for agents.** `sitectl mcp` exposes every command as an MCP tool with a JSON Schema; `sitectl serve` exposes them as an HTTP API; `--agent` gives a strict `{ok, data, meta}` envelope.
 - **Deterministic.** `--record` / `--replay` capture and replay HTTP traffic, so adapters are tested offline and pipelines are reproducible.
-- **Heavily tested.** 550+ tests: unit tests for every module, offline replay tests for every built-in site, and end-to-end tests that drive a real headless Chrome.
+- **Heavily tested.** 700+ tests: unit tests for every module, offline replay tests for every built-in site, and end-to-end tests that drive a real headless Chrome.
 
 ## Install
 
@@ -81,6 +83,9 @@ sitectl wayback snapshots nasa.gov --from 1997 --to 1999 --collapse year
 | `--where <expr>` | filter rows, e.g. `--where "score > 100 && contains(title, 'rust')"` (repeatable) |
 | `--sort-by f,-g` | sort rows; `-` for descending |
 | `--head <n>` | first n rows |
+| `-o, --output <file>` | write to a file; format from the extension (`.csv`, `.json`, `.jsonl`, `.md`, `.yaml`, `.tsv`) |
+| `--stdin` | run the command once per input line (the line becomes the last positional argument) |
+| `--rate <n>` | at most n requests per second per host |
 | `--cache <sec>` / `--no-cache` | response cache TTL (default 30 s) |
 | `--timeout <sec>`, `--retries <n>`, `--concurrency <n>` | network tuning (defaults 20 s, 2, 16) |
 | `--agent` | compact JSON envelope `{ok, data, meta}`; errors as `{ok: false, error}` on stdout |
@@ -93,6 +98,24 @@ sitectl wayback snapshots nasa.gov --from 1997 --to 1999 --collapse year
 ### Exit codes
 
 Scripts can branch on why something failed (`sysexits.h`): `0` ok · `64` usage · `65` bad data/expression · `66` empty (`--fail-empty`) · `69` unavailable/network · `70` internal · `75` timeout or rate limit (retry later) · `77` auth required · `78` adapter/config error · `130` interrupted.
+
+## Watch, batch and files
+
+```bash
+# Print only rows not seen before, every 5 minutes (Ctrl-C to stop)
+sitectl watch hackernews search "sqlite" --every 300
+
+# Cron-friendly: one run, remembers what it already printed
+sitectl watch github releases nodejs/node --once --state ~/.node-releases.json -f jsonl
+
+# One command per input line, run concurrently; each row is tagged with _input
+cat repos.txt | sitectl github repo --stdin --fields _input,stars,language -o repos.csv
+
+# Be polite to strict APIs
+sitectl --rate 1 musicbrainz artist "Daft Punk"
+```
+
+`watch` dedupes by `id`, `url`, `link`, `guid`, `name` or `title` (or `--key <field>`); `--skip-initial` stays quiet on the first run. In `--stdin` mode failed lines are reported on stderr and the rest still run. `--where`, `--sort-by` and `--head` apply to the combined rows.
 
 ## Any website, no adapter needed
 
@@ -169,35 +192,113 @@ curl 'localhost:7777/api/github'            # commands + JSON Schemas
 
 ## Built-in sites
 
+69 sites, 177 commands. Full reference with every argument: [docs/sites.md](docs/sites.md) · searchable on the [website](https://ralpberry-labs.github.io/sitectl/#sites).
+
+**News & social**
+
 | Site | Commands |
 | --- | --- |
 | **hackernews** | `top` `new` `best` `ask` `show` `jobs` `search` `item` `user` |
+| **reddit** | `hot` `new` `top` `search` `comments` |
+| **lobsters** | `hot` `newest` `tag` |
+| **devto** | `top` `latest` `user` |
+| **medium** | `user` `tag` `publication` |
+| **producthunt** | `today` |
+| **bluesky** | `profile` `posts` `search` `users` |
+| **mastodon** | `trending` `tags` `user` `tag` |
+| **news** | `top` `search` |
+| **bbc** | `news` |
+| **rss** | `read` |
+
+**Code & packages**
+
+| Site | Commands |
+| --- | --- |
 | **github** | `repo` `search` `issues` `releases` `user` `contributors` `trending` |
+| **gitlab** | `search` `project` |
 | **npm** | `search` `info` `downloads` |
 | **pypi** | `info` `releases` |
 | **crates** | `search` `info` |
+| **rubygems** | `search` `info` |
+| **packagist** | `search` `info` |
+| **nuget** | `search` `info` |
+| **maven** | `search` `versions` |
+| **golang** | `search` `info` `versions` |
+| **homebrew** | `info` `cask` |
 | **dockerhub** | `search` `tags` |
 | **stackoverflow** | `search` `hot` |
-| **devto** | `top` `latest` `user` |
-| **lobsters** | `hot` `newest` `tag` |
-| **reddit** | `hot` `new` `top` `search` `comments` |
+| **mdn** | `search` |
+| **endoflife** | `product` `list` |
+
+**Search, research & AI**
+
+| Site | Commands |
+| --- | --- |
 | **wikipedia** | `search` `summary` `random` `onthisday` |
+| **duckduckgo** | `answer` `related` |
 | **arxiv** | `search` `recent` |
+| **semanticscholar** | `search` `paper` |
+| **crossref** | `doi` `search` |
+| **pubmed** | `search` |
+| **huggingface** | `models` `model` `datasets` `spaces` `papers` |
 | **openlibrary** | `search` `book` `author` |
 | **dictionary** | `define` |
+| **urban** | `define` `random` |
 | **wayback** | `snapshots` `latest` |
-| **weather** | `now` `forecast` |
+| **youtube** | `search` `channel` `video` |
+
+**Money & markets**
+
+| Site | Commands |
+| --- | --- |
+| **stocks** | `quote` `history` |
+| **sec** | `filings` `company` |
 | **coingecko** | `price` `top` `trending` |
 | **fx** | `rates` `convert` |
-| **countries** | `info` `search` `list` |
-| **endoflife** | `product` `list` |
-| **bluesky** | `profile` `posts` `search` `users` |
-| **mastodon** | `trending` `tags` `user` `tag` |
-| **news** (Google News) | `top` `search` |
-| **bbc** | `news` |
-| **rss** | `read` (any RSS 1.0/2.0 or Atom feed) |
+| **polymarket** | `top` `search` `event` |
+| **worldbank** | `indicator` `search` |
 
-All built-in commands are public reads that need no account. Reddit blocks requests from many networks (VPNs, cloud IPs); if you get HTTP 403, try `--via-browser` or another network.
+**World & science**
+
+| Site | Commands |
+| --- | --- |
+| **weather** | `now` `forecast` |
+| **airquality** | `now` `forecast` |
+| **sun** | `times` |
+| **timezone** | `now` `convert` |
+| **holidays** | `list` `next` `countries` |
+| **countries** | `info` `search` `list` |
+| **earthquakes** | `recent` `search` |
+| **launches** | `upcoming` `previous` |
+| **iss** | `now` `passes` |
+| **apod** | `latest` `day` |
+
+**Internet & security**
+
+| Site | Commands |
+| --- | --- |
+| **dns** | `lookup` `all` `reverse` |
+| **rdap** | `domain` `ip` |
+| **crtsh** | `subdomains` `certs` |
+
+**Entertainment & sports**
+
+| Site | Commands |
+| --- | --- |
+| **tvmaze** | `search` `show` `episodes` `schedule` |
+| **anime** | `search` `top` `season` |
+| **musicbrainz** | `artist` `releases` |
+| **itunes** | `search` `app` |
+| **steam** | `search` `app` `players` `top` |
+| **espn** | `scoreboard` `standings` `news` |
+| **f1** | `standings` `results` `schedule` |
+| **chess** | `player` `games` |
+| **lichess** | `user` `top` |
+| **pokemon** | `pokemon` `type` |
+| **meals** | `search` `recipe` `random` `ingredient` |
+| **xkcd** | `latest` `comic` `random` |
+
+All built-in commands are public reads that need no account or API key. Some services throttle or block automated traffic from certain networks: Reddit may answer HTTP 403 (try `--via-browser` or another network) and Semantic Scholar's shared API rate-limits heavily (sitectl spaces its requests and retries). `duckduckgo` uses the Instant Answer API, and `youtube video` returns oEmbed details (title, channel, thumbnail).
 
 ## Write an adapter
 
@@ -257,6 +358,14 @@ const doc = parseHTML(html);
 const links = selectAll(doc, 'article a[href^="https"]').map((a) => a.attr('href'));
 ```
 
+TypeScript types ship in `types/index.d.ts`. For adapters, `defineAdapter` gives full autocompletion for steps, arguments and fetch options:
+
+```js
+// ~/.sitectl/adapters/mysite.js
+import { defineAdapter } from 'sitectl';
+export default defineAdapter({ site: 'mysite', rateLimit: 2, commands: { /* ... */ } });
+```
+
 ## Benchmarks
 
 `npm run bench` (everything runs against a loopback server, no real sites):
@@ -264,12 +373,13 @@ const links = selectAll(doc, 'article a[href^="https"]').map((a) => a.attr('href
 | Benchmark | Median | Throughput |
 | --- | ---: | ---: |
 | cold start: `sitectl --version` | 24 ms | |
-| cold start: `sitectl list` (all adapters) | 36 ms | |
-| expressions: 1M compiled evals | 104 ms | 9.7M evals/s |
-| html: parse 0.7 MB page | 10 ms | 72 MB/s |
+| cold start: `sitectl list` (all 69 adapters) | 41 ms | |
+| expressions: 1M compiled evals | 98 ms | 10.2M evals/s |
+| html: parse 0.7 MB page | 9 ms | 78 MB/s |
 | html: select + extract 5,000 rows × 3 fields | 5 ms | ~1M rows/s |
 | fan-out: 100 requests @ 40 ms latency, sequential | 4,337 ms | 23 req/s |
-| fan-out: 100 requests @ 40 ms latency, default concurrency | 311 ms | 321 req/s |
+| fan-out: 100 requests @ 40 ms latency, default concurrency | 325 ms | 308 req/s |
+| fan-out: 100 requests @ 40 ms latency, `--concurrency 50` | 94 ms | 1,065 req/s |
 | cache hit | 0.01 ms | |
 
 _Apple M-series, Node 22._
@@ -277,7 +387,7 @@ _Apple M-series, Node 22._
 ## Testing
 
 ```bash
-npm test            # 520+ unit tests incl. offline replay tests for every built-in site (~5 s)
+npm test            # 680+ unit tests incl. offline replay tests for every built-in site (~5 s)
 npm run test:e2e    # drives a real headless Chrome + spawns the binary
 npm run test:live   # runs every adapter example against the live sites
 npm run coverage
@@ -295,6 +405,8 @@ npm run coverage
 | `SITECTL_CHROME_PORT` | debugging port for the managed Chrome (default 9333) |
 | `CHROME_PATH` | Chrome/Chromium binary to use |
 | `NO_COLOR` | disable colors |
+
+The full command reference for every built-in site is in [docs/sites.md](docs/sites.md) (generated) and searchable on the [website](https://ralpberry-labs.github.io/sitectl/).
 
 ## License
 

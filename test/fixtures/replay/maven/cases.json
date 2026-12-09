@@ -1,0 +1,34 @@
+[
+  {
+    "argv": [
+      "maven",
+      "search",
+      "guava",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "coordinate",
+      "group",
+      "artifact",
+      "latest"
+    ]
+  },
+  {
+    "argv": [
+      "maven",
+      "versions",
+      "com.google.guava:guava",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "version",
+      "released",
+      "gradle",
+      "maven"
+    ]
+  }
+]

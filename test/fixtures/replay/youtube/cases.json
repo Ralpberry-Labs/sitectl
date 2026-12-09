@@ -1,0 +1,48 @@
+[
+  {
+    "argv": [
+      "youtube",
+      "search",
+      "rust in 100 seconds",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "title",
+      "channel",
+      "views",
+      "duration"
+    ]
+  },
+  {
+    "argv": [
+      "youtube",
+      "channel",
+      "@Fireship",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "title",
+      "published",
+      "age",
+      "views"
+    ]
+  },
+  {
+    "argv": [
+      "youtube",
+      "video",
+      "5C_HPTJg5ek"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "title",
+      "channel",
+      "channel_url"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+ "method": "POST",
+ "url": "https://graphql.anilist.co/",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "x-ratelimit-remaining": "28"
+ },
+ "text": "{\"data\":{\"Page\":{\"media\":[{\"id\":105778,\"title\":{\"romaji\":\"Chainsaw Man\",\"english\":\"Chainsaw Man\"},\"format\":\"MANGA\",\"type\":\"MANGA\",\"status\":\"FINISHED\",\"seasonYear\":null,\"startDate\":{\"year\":2018},\"episodes\":null,\"chapters\":232,\"averageScore\":84,\"popularity\":339400,\"genres\":[\"Action\",\"Comedy\",\"Drama\",\"Horror\",\"Supernatural\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/manga\\/105778\"},{\"id\":105398,\"title\":{\"romaji\":\"Na Honjaman Level Up\",\"english\":\"Solo Leveling\"},\"format\":\"MANGA\",\"type\":\"MANGA\",\"status\":\"FINISHED\",\"seasonYear\":null,\"startDate\":{\"year\":2018},\"episodes\":null,\"chapters\":201,\"averageScore\":84,\"popularity\":290738,\"genres\":[\"Action\",\"Adventure\",\"Fantasy\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/manga\\/105398\"},{\"id\":101517,\"title\":{\"romaji\":\"Jujutsu Kaisen\",\"english\":\"Jujutsu Kaisen\"},\"format\":\"MANGA\",\"type\":\"MANGA\",\"status\":\"FINISHED\",\"seasonYear\":null,\"startDate\":{\"year\":2018},\"episodes\":null,\"chapters\":272,\"averageScore\":80,\"popularity\":258552,\"genres\":[\"Action\",\"Drama\",\"Supernatural\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/manga\\/101517\"}]}}}"
+}

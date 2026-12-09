@@ -17,7 +17,9 @@ const settings = {
   timeoutMs: 20_000,
   retries: 2,
   cacheTtlMs: 0,
+  noCache: false,
   concurrency: 16,
+  rate: 0,
   record: null,
   replay: null,
   verbose: false,
@@ -27,6 +29,7 @@ const settings = {
 
 export function configureHttp(opts) {
   for (const [k, v] of Object.entries(opts)) if (v !== undefined && k in settings) settings[k] = v;
+  if ('log' in opts) settings.log = opts.log;
 }
 export function httpSettings() { return { ...settings }; }
 
@@ -48,6 +51,19 @@ function release() {
 }
 
 const inflight = new Map();
+
+// ----- per-host rate limiting: requests to one host are spaced 1000/rps ms apart
+const nextSlot = new Map();
+async function rateGate(url, rps) {
+  if (!rps || rps <= 0) return;
+  let host;
+  try { host = new URL(url).host; } catch { return; }
+  const now = Date.now();
+  const slot = Math.max(now, nextSlot.get(host) ?? 0);
+  nextSlot.set(host, slot + 1000 / rps);
+  if (slot > now) await sleep(slot - now);
+}
+export function _resetRateLimits() { nextSlot.clear(); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function buildUrl(url, query) {
@@ -99,7 +115,9 @@ export async function request(opts) {
   if (opts.json !== undefined) { body = JSON.stringify(opts.json); headers['content-type'] ??= 'application/json'; }
   else if (opts.form !== undefined) { body = new URLSearchParams(opts.form).toString(); headers['content-type'] ??= 'application/x-www-form-urlencoded'; }
   const as = opts.as || 'auto';
-  const ttl = opts.cacheTtlMs ?? settings.cacheTtlMs;
+  const recordDir = opts.record ?? settings.record;
+  // --no-cache and --record always go to the network, whatever a step's own cache setting says.
+  const ttl = settings.noCache || recordDir ? 0 : opts.cacheTtlMs ?? settings.cacheTtlMs;
   const key = cacheKey([method, url, body ?? null, headers.authorization ?? null, headers.cookie ?? null]);
 
   const replayDir = opts.replay ?? settings.replay;
@@ -119,13 +137,12 @@ export async function request(opts) {
     return finish(await inflight.get(key), as, false);
   }
 
-  const p = doFetch({ url, method, headers, body, timeoutMs: opts.timeoutMs ?? settings.timeoutMs, retries: opts.retries ?? settings.retries, okStatus: opts.okStatus });
+  const p = doFetch({ url, method, headers, body, timeoutMs: opts.timeoutMs ?? settings.timeoutMs, retries: opts.retries ?? settings.retries, okStatus: opts.okStatus, rate: opts.rate ?? settings.rate });
   if (method === 'GET') inflight.set(key, p);
   let entry;
   try { entry = await p; } finally { inflight.delete(key); }
 
   if (method === 'GET' && ttl > 0 && entry.status < 400) await cacheSet(key, entry);
-  const recordDir = opts.record ?? settings.record;
   if (recordDir) await writeReplay(recordDir, key, method, url, entry);
   return finish(entry, as, false);
 }
@@ -140,10 +157,11 @@ function finish(entry, as, cached) {
   return { status: entry.status, url: entry.url, headers: entry.headers, text: entry.text, body: decodeBody(entry.text, as, entry.headers['content-type']), cached };
 }
 
-async function doFetch({ url, method, headers, body, timeoutMs, retries, okStatus }) {
+async function doFetch({ url, method, headers, body, timeoutMs, retries, okStatus, rate }) {
   const fetchImpl = settings.fetchImpl || globalThis.fetch;
   let attempt = 0;
   for (;;) {
+    await rateGate(url, rate);
     await acquire();
     let res, text;
     const started = performance.now();

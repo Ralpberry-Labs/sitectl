@@ -1,0 +1,48 @@
+[
+  {
+    "argv": [
+      "golang",
+      "search",
+      "cli",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "path",
+      "version",
+      "imported_by",
+      "license"
+    ]
+  },
+  {
+    "argv": [
+      "golang",
+      "info",
+      "github.com/spf13/cobra"
+    ],
+    "minRows": 1,
+    "columns": [
+      "module",
+      "version",
+      "released",
+      "age"
+    ]
+  },
+  {
+    "argv": [
+      "golang",
+      "versions",
+      "github.com/spf13/cobra",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "version",
+      "major",
+      "prerelease",
+      "url"
+    ]
+  }
+]

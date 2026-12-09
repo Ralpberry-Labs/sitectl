@@ -1,0 +1,19 @@
+[
+  {
+    "argv": [
+      "worldbank",
+      "indicator",
+      "US",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "country",
+      "year",
+      "value",
+      "pretty",
+      "indicator"
+    ]
+  }
+]

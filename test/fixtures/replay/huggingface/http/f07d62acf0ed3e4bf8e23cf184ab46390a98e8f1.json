@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "url": "https://huggingface.co/api/models?sort=likes&direction=-1&limit=3&pipeline_tag=text-to-image&expand%5B%5D=downloads&expand%5B%5D=likes&expand%5B%5D=pipeline_tag&expand%5B%5D=lastModified&expand%5B%5D=library_name",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"271-NiFkwjYdPcojxrg5/tIM4UkMjPk\"",
+  "link": "<https://huggingface.co/api/models?sort=likes&direction=-1&limit=3&pipeline_tag=text-to-image&expand=downloads&expand=likes&expand=pipeline_tag&expand=lastModified&expand=library_name&cursor=eyIkb3IiOlt7Imxpa2VzIjo3MDY1LCJfaWQiOnsiJGd0IjoiNjMwMGUwZjU4YTRkYjZlOTA1Mjk1M2E4In19LHsibGlrZXMiOnsiJGx0Ijo3MDY1fX0seyJsaWtlcyI6bnVsbH1dLCJzZWFyY2hTZXF1ZW5jZVRva2VuIjoiQ0ptdW9RSWFDU0VBQUFBQUFKbTdRQm9PV2d4akFPRDFpazIyNlFVcFU2Z2lEbG9NWXdEZzlZcE50dWtGS1ZPbyJ9>; rel=\"next\""
+ },
+ "text": "[{\"_id\":\"66aaa908fc35e079a941470d\",\"id\":\"black-forest-labs/FLUX.1-dev\",\"lastModified\":\"2026-11-19T14:41:01.000Z\",\"likes\":16174,\"downloads\":295255,\"pipeline_tag\":\"text-to-image\",\"library_name\":\"diffusers\"},{\"_id\":\"64bfcd5ff462a99a04fd1ec8\",\"id\":\"stabilityai/stable-diffusion-xl-base-1.0\",\"lastModified\":\"2023-10-30T16:03:47.000Z\",\"likes\":8436,\"downloads\":4732934,\"pipeline_tag\":\"text-to-image\",\"library_name\":\"diffusers\"},{\"_id\":\"6300e0f58a4db6e9052953a8\",\"id\":\"CompVis/stable-diffusion-v1-4\",\"lastModified\":\"2023-08-23T21:15:42.000Z\",\"likes\":7065,\"downloads\":368313,\"pipeline_tag\":\"text-to-image\",\"library_name\":\"diffusers\"}]"
+}

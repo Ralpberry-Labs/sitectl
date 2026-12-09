@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "xkcd",
+      "comic",
+      "327"
+    ],
+    "minRows": 1,
+    "columns": [
+      "num",
+      "title",
+      "date",
+      "alt"
+    ]
+  },
+  {
+    "argv": [
+      "xkcd",
+      "latest"
+    ],
+    "minRows": 1,
+    "columns": [
+      "num",
+      "title",
+      "date",
+      "alt"
+    ]
+  }
+]

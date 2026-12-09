@@ -1,0 +1,10 @@
+{
+ "method": "POST",
+ "url": "https://graphql.anilist.co/",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "x-ratelimit-remaining": "27"
+ },
+ "text": "{\"data\":{\"Page\":{\"media\":[{\"id\":171018,\"title\":{\"romaji\":\"Dandadan\",\"english\":\"DAN DA DAN\"},\"format\":\"TV\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":2024,\"startDate\":{\"year\":2024},\"episodes\":12,\"chapters\":null,\"averageScore\":83,\"popularity\":404514,\"genres\":[\"Action\",\"Comedy\",\"Drama\",\"Romance\",\"Sci-Fi\",\"Supernatural\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/171018\"},{\"id\":163134,\"title\":{\"romaji\":\"Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season\",\"english\":\"Re:ZERO -Starting Life in Another World- Season 3\"},\"format\":\"TV\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":2024,\"startDate\":{\"year\":2024},\"episodes\":16,\"chapters\":null,\"averageScore\":84,\"popularity\":209192,\"genres\":[\"Action\",\"Adventure\",\"Drama\",\"Fantasy\",\"Psychological\",\"Romance\",\"Thriller\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/163134\"},{\"id\":170942,\"title\":{\"romaji\":\"Ao no Hako\",\"english\":\"Blue Box\"},\"format\":\"ONA\",\"type\":\"ANIME\",\"status\":\"FINISHED\",\"seasonYear\":2024,\"startDate\":{\"year\":2024},\"episodes\":25,\"chapters\":null,\"averageScore\":81,\"popularity\":161058,\"genres\":[\"Romance\",\"Slice of Life\",\"Sports\"],\"siteUrl\":\"https:\\/\\/anilist.co\\/anime\\/170942\"}]}}}"
+}

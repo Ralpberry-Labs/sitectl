@@ -1,0 +1,38 @@
+[
+  {
+    "argv": [
+      "rdap",
+      "domain",
+      "github.com"
+    ],
+    "minRows": 1,
+    "columns": [
+      "domain",
+      "registrar",
+      "registered",
+      "expires",
+      "updated",
+      "status",
+      "nameservers",
+      "dnssec"
+    ]
+  },
+  {
+    "argv": [
+      "rdap",
+      "ip",
+      "8.8.8.8"
+    ],
+    "minRows": 1,
+    "columns": [
+      "ip",
+      "network",
+      "owner",
+      "range",
+      "cidr",
+      "type",
+      "registered",
+      "handle"
+    ]
+  }
+]

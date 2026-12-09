@@ -61,7 +61,7 @@ registerStep('fetch', async (params, data, ctx) => {
   const one = async (item, index) => {
     const r = render({ url: spec.url, method: spec.method, query: spec.query, headers: spec.headers, body: spec.body, json: spec.json, form: spec.form }, scopeFor(ctx, data, item, index));
     if (!r.url) throw new AdapterError('fetch step needs a url');
-    const opts = { ...r, as: spec.as, ua: spec.ua ?? ctx.ua, okStatus: spec.okStatus, timeoutMs: spec.timeout !== undefined ? Number(spec.timeout) * 1000 : undefined, retries: spec.retries, cacheTtlMs: spec.cache !== undefined ? Number(spec.cache) * 1000 : undefined };
+    const opts = { ...r, as: spec.as, ua: spec.ua ?? ctx.ua, okStatus: spec.okStatus, timeoutMs: spec.timeout !== undefined ? Number(spec.timeout) * 1000 : undefined, retries: spec.retries, rate: spec.rate ?? ctx.rate, cacheTtlMs: spec.cache !== undefined ? Number(spec.cache) * 1000 : undefined };
     try {
       const res = spec.browser || ctx.browserFetch ? await browserFetch(ctx, opts) : await request(opts);
       ctx.vars.url = res.url;
@@ -242,9 +242,13 @@ registerStep('regex', (spec, data, ctx) => {
 }, { doc: 'Regex matches: {pattern, flags, fields: {name: group}}' });
 
 registerStep('parallel', async (branches, data, ctx) => {
-  const results = await Promise.all(branches.map((b) => runSteps(b, data, { ...ctx, vars: { ...ctx.vars } })));
-  return results.flatMap(asArray);
-}, { doc: 'Run several sub-pipelines concurrently and concatenate results' });
+  const run = (b) => runSteps(b, data, { ...ctx, vars: { ...ctx.vars } });
+  if (Array.isArray(branches)) return (await Promise.all(branches.map(run))).flatMap(asArray);
+  if (!branches || typeof branches !== 'object') throw new AdapterError('parallel expects an array of step lists or an object of named step lists');
+  const names = Object.keys(branches);
+  const results = await Promise.all(names.map((n) => run(branches[n])));
+  return Object.fromEntries(names.map((n, i) => [n, results[i]]));
+}, { doc: 'Run sub-pipelines concurrently: [[...], [...]] concatenates results, {a: [...], b: [...]} returns {a, b}' });
 
 registerStep('paginate', async (spec, data, ctx) => {
   const pages = Number(render(spec.pages ?? 1, scopeFor(ctx, data)));

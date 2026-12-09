@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://api.sunrise-sunset.org/json?lat=-33.92584&lng=18.42322&date=2025-12-21&formatted=0&tzid=Africa%2FJohannesburg",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "link": "<https://api.sunrise-sunset.org/v2>; rel=\"successor-version\""
+ },
+ "text": "{\"results\":{\"sunrise\":\"2025-12-21T05:31:57+02:00\",\"sunset\":\"2025-12-21T19:56:59+02:00\",\"solar_noon\":\"2025-12-21T12:44:28+02:00\",\"day_length\":51902,\"civil_twilight_begin\":\"2025-12-21T05:02:53+02:00\",\"civil_twilight_end\":\"2025-12-21T20:26:03+02:00\",\"nautical_twilight_begin\":\"2025-12-21T04:26:57+02:00\",\"nautical_twilight_end\":\"2025-12-21T21:01:59+02:00\",\"astronomical_twilight_begin\":\"2025-12-21T03:47:34+02:00\",\"astronomical_twilight_end\":\"2025-12-21T21:41:22+02:00\"},\"status\":\"OK\",\"tzid\":\"Africa/Johannesburg\"}"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "homebrew",
+      "info",
+      "wget"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "description",
+      "license"
+    ]
+  },
+  {
+    "argv": [
+      "homebrew",
+      "cask",
+      "firefox"
+    ],
+    "minRows": 1,
+    "columns": [
+      "token",
+      "name",
+      "version",
+      "description"
+    ]
+  }
+]

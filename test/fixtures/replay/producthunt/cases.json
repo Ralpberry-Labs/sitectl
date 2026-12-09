@@ -1,0 +1,17 @@
+[
+  {
+    "argv": [
+      "producthunt",
+      "today",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "tagline",
+      "hunter",
+      "posted"
+    ]
+  }
+]

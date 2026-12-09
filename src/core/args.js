@@ -8,7 +8,7 @@ import { UsageError } from './errors.js';
  * take a value.
  */
 // Flags that always take the next token as their value, even if it starts with "-".
-export const ALWAYS_VALUE = new Set(['sort-by', 'where', 'format', 'fields', 'head', 'session', 'record', 'replay']);
+export const ALWAYS_VALUE = new Set(['sort-by', 'where', 'format', 'fields', 'head', 'session', 'record', 'replay', 'output']);
 
 export function tokenizeArgv(argv, { booleans = new Set(), aliases = {}, values = ALWAYS_VALUE } = {}) {
   const positionals = [];

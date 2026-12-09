@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "packagist",
+      "search",
+      "laravel",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "name",
+      "downloads",
+      "stars",
+      "description"
+    ]
+  },
+  {
+    "argv": [
+      "packagist",
+      "info",
+      "laravel/framework"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "released",
+      "description"
+    ]
+  }
+]

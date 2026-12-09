@@ -1,0 +1,21 @@
+[
+  {
+    "argv": [
+      "launches",
+      "previous",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "when",
+      "in",
+      "name",
+      "provider",
+      "status",
+      "location",
+      "pad",
+      "mission"
+    ]
+  }
+]

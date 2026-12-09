@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://api.wheretheiss.at/v1/satellites/25544?units=kilometers",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "{\"name\":\"iss\",\"id\":25544,\"latitude\":-47.314504200017,\"longitude\":-119.52579384454,\"altitude\":438.23272458976,\"velocity\":27525.41904958,\"visibility\":\"daylight\",\"footprint\":4599.0839735614,\"timestamp\":1796807003,\"daynum\":2461383.8773495,\"solar_lat\":-22.830506490508,\"solar_lon\":42.218167719782,\"units\":\"kilometers\"}"
+}

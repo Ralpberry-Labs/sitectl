@@ -1,0 +1,21 @@
+[
+  {
+    "argv": [
+      "timezone",
+      "now",
+      "Tokyo",
+      "UTC"
+    ],
+    "minRows": 2,
+    "columns": [
+      "place",
+      "time",
+      "date",
+      "weekday",
+      "timezone",
+      "abbreviation",
+      "utc_offset",
+      "dst"
+    ]
+  }
+]

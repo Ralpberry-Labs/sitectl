@@ -1,0 +1,4 @@
+[
+  { "argv": ["semanticscholar", "paper", "arXiv:1706.03762"], "minRows": 1, "columns": ["title", "year", "authors", "venue"] },
+  { "argv": ["semanticscholar", "search", "attention is all you need", "--limit", "3"], "minRows": 3, "columns": ["title", "year", "authors", "venue"] }
+]

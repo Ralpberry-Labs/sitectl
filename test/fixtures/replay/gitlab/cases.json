@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "gitlab",
+      "search",
+      "inkscape",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "path",
+      "name",
+      "stars",
+      "forks"
+    ]
+  },
+  {
+    "argv": [
+      "gitlab",
+      "project",
+      "inkscape/inkscape"
+    ],
+    "minRows": 1,
+    "columns": [
+      "path",
+      "name",
+      "stars",
+      "forks"
+    ]
+  }
+]

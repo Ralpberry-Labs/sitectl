@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "url": "https://huggingface.co/api/spaces?search=chat&sort=likes&direction=-1&limit=3",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"225-JnnJrwXIy+oEwu4/OkLzFDHt/jk\"",
+  "link": "<https://huggingface.co/api/spaces?search=chat&sort=likes&direction=-1&limit=3&cursor=eyIkb3IiOlt7Imxpa2VzIjoxMjM3LCJfaWQiOnsiJGd0IjoiNjNkMTMzN2FkYWUyNjM1ZjIxOWU3NzlkIn19LHsibGlrZXMiOnsiJGx0IjoxMjM3fX0seyJsaWtlcyI6bnVsbH1dfQ%3D%3D>; rel=\"next\""
+ },
+ "text": "[{\"_id\":\"683589ba71c57c48d7398573\",\"id\":\"ResembleAI/Chatterbox\",\"likes\":1768,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"mcp-server\",\"region:us\"],\"createdAt\":\"2025-05-27T09:45:30.000Z\"},{\"_id\":\"6415b8e4590ba26395c57891\",\"id\":\"ysharma/ChatGPT4\",\"likes\":1491,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2023-03-18T13:13:08.000Z\"},{\"_id\":\"63d1337adae2635f219e779d\",\"id\":\"merve/ChatGPT-prompt-generator\",\"likes\":1237,\"private\":false,\"sdk\":\"gradio\",\"tags\":[\"gradio\",\"region:us\"],\"createdAt\":\"2023-01-25T13:49:46.000Z\"}]"
+}

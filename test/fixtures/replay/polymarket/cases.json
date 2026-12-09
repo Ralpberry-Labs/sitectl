@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "polymarket",
+      "top",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "question",
+      "yes",
+      "outcomes",
+      "volume_24h",
+      "volume",
+      "liquidity",
+      "ends",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "polymarket",
+      "event",
+      "fed-decision-in-january"
+    ],
+    "minRows": 3,
+    "columns": [
+      "question",
+      "yes",
+      "outcomes",
+      "volume_24h",
+      "volume",
+      "liquidity",
+      "ends",
+      "url"
+    ]
+  }
+]

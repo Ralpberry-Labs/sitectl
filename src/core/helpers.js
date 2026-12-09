@@ -82,6 +82,15 @@ function get(obj, path, dflt) {
   return cur === undefined ? dflt : cur;
 }
 
+/** Replacement for replace/replace_re: a string, or an expression arrow `(m, g1, g2) => ...`. */
+function replacer(b) {
+  if (typeof b !== 'function') return toStr(b);
+  return (...m) => {
+    const groups = typeof m.at(-1) === 'object' && m.at(-1) !== null ? m.slice(0, -3) : m.slice(0, -2);
+    return toStr(b(...groups));
+  };
+}
+
 export const HELPERS = Object.freeze({
   // types
   int: (v) => { const n = parseNum(v); return Number.isFinite(n) ? Math.trunc(n) : null; },
@@ -101,8 +110,8 @@ export const HELPERS = Object.freeze({
   trim: (v) => toStr(v).trim(),
   squish: (v) => toStr(v).replace(/\s+/g, ' ').trim(),
   truncate: (v, n = 80, end = '…') => { const s = toStr(v); return s.length > n ? s.slice(0, Math.max(0, n - end.length)).trimEnd() + end : s; },
-  replace: (v, a, b = '') => toStr(v).replaceAll(toStr(a), toStr(b)),
-  replace_re: (v, re, b = '', flags = 'g') => toStr(v).replace(safeRegex(re, flags), toStr(b)),
+  replace: (v, a, b = '') => toStr(v).replaceAll(toStr(a), replacer(b)),
+  replace_re: (v, re, b = '', flags = 'g') => toStr(v).replace(safeRegex(re, flags), replacer(b)),
   split: (v, sep = ',') => toStr(v).split(toStr(sep)),
   match: (v, re, group = 0, flags = '') => { const m = toStr(v).match(safeRegex(re, flags)); return m ? (m[group] ?? null) : null; },
   match_all: (v, re, group = 0) => [...toStr(v).matchAll(safeRegex(re, 'g'))].map((m) => m[group] ?? null),
@@ -199,7 +208,7 @@ export const STRING_METHODS = Object.freeze({
   trimStart: (s) => s.trimStart(),
   trimEnd: (s) => s.trimEnd(),
   split: (s, sep, lim) => s.split(toStr(sep), lim),
-  replace: (s, a, b) => s.replace(toStr(a), toStr(b)),
+  replace: (s, a, b) => s.replace(toStr(a), replacer(b)),
   replaceAll: (s, a, b) => s.replaceAll(toStr(a), toStr(b)),
   includes: (s, x) => s.includes(toStr(x)),
   startsWith: (s, x) => s.startsWith(toStr(x)),

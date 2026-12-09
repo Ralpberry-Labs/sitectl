@@ -1,0 +1,18 @@
+[
+  {
+    "argv": [
+      "mdn",
+      "search",
+      "flexbox",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "title",
+      "summary",
+      "section",
+      "url"
+    ]
+  }
+]

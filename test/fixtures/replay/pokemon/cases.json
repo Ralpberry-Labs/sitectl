@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "pokemon",
+      "pokemon",
+      "pikachu"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "name",
+      "types",
+      "hp"
+    ]
+  },
+  {
+    "argv": [
+      "pokemon",
+      "type",
+      "fire"
+    ],
+    "minRows": 1,
+    "columns": [
+      "type",
+      "strong_against",
+      "weak_against",
+      "resists"
+    ]
+  }
+]

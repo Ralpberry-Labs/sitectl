@@ -1,0 +1,22 @@
+[
+  {
+    "argv": [
+      "sun",
+      "times",
+      "Cape Town",
+      "--date",
+      "2025-12-21"
+    ],
+    "minRows": 1,
+    "columns": [
+      "date",
+      "sunrise",
+      "sunset",
+      "day_length",
+      "dawn",
+      "dusk",
+      "solar_noon",
+      "astronomical_dawn"
+    ]
+  }
+]

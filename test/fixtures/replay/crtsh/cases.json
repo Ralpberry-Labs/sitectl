@@ -1,0 +1,21 @@
+[
+  {
+    "argv": [
+      "crtsh",
+      "certs",
+      "example.com",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "issued",
+      "expires",
+      "common_name",
+      "names",
+      "issuer",
+      "id",
+      "url"
+    ]
+  }
+]

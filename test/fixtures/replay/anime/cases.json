@@ -1,0 +1,54 @@
+[
+  {
+    "argv": [
+      "anime",
+      "search",
+      "cowboy bebop",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "format",
+      "year"
+    ]
+  },
+  {
+    "argv": [
+      "anime",
+      "top",
+      "--type",
+      "manga",
+      "--order",
+      "popularity",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "format",
+      "year"
+    ]
+  },
+  {
+    "argv": [
+      "anime",
+      "season",
+      "2024",
+      "fall",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "format",
+      "year"
+    ]
+  }
+]

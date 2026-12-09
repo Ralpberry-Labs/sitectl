@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "rubygems",
+      "search",
+      "rails",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "name",
+      "version",
+      "downloads",
+      "description"
+    ]
+  },
+  {
+    "argv": [
+      "rubygems",
+      "info",
+      "rails"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "released",
+      "downloads"
+    ]
+  }
+]

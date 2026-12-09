@@ -61,7 +61,7 @@ export function normalizeAdapter(def, file = '<inline>') {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new AdapterError(`${file}: bad command name "${name}"`);
     if (!cmd.pipeline && typeof cmd.run !== 'function') throw new AdapterError(`${site} ${name}: needs a "pipeline" or a "run" function`);
     const args = (cmd.args || []).map((a) => normalizeArg(a, `${site} ${name}`));
-    commands[name] = { ...cmd, name, site, args, access: cmd.access ?? 'read', browser: !!cmd.browser || usesBrowser(cmd.pipeline) };
+    commands[name] = { ...cmd, name, site, args, rateLimit: cmd.rateLimit ?? def.rateLimit, ua: cmd.ua ?? def.ua, access: cmd.access ?? 'read', browser: !!cmd.browser || usesBrowser(cmd.pipeline) };
   }
   if (!Object.keys(commands).length) throw new AdapterError(`${file}: adapter "${site}" has no commands`);
   return { ...def, site, commands, file };
@@ -80,7 +80,7 @@ function usesBrowser(pipeline) {
     const [name, p] = Object.entries(s)[0] || [];
     if (getStep(name)?.meta?.browser) return true;
     if (name === 'fetch' && p && typeof p === 'object' && p.browser) return true;
-    if (name === 'parallel') return p.some(walk);
+    if (name === 'parallel') return Array.isArray(p) ? p.some(walk) : p && typeof p === 'object' ? Object.values(p).some((b) => Array.isArray(b) && walk(b)) : false;
     if (name === 'paginate') return walk(p.steps);
     return false;
   });

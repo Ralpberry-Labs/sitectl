@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://cloudflare-dns.com/dns-query?name=8.8.8.8.in-addr.arpa&type=PTR",
+ "status": 200,
+ "headers": {
+  "content-type": "application/dns-json"
+ },
+ "text": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":false,\"Question\":[{\"name\":\"8.8.8.8.in-addr.arpa\",\"type\":12}],\"Answer\":[{\"name\":\"8.8.8.8.in-addr.arpa\",\"type\":12,\"TTL\":79462,\"data\":\"dns.google.\"}]}"
+}

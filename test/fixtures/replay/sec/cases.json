@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "sec",
+      "company",
+      "AAPL"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "cik",
+      "tickers",
+      "exchanges",
+      "industry",
+      "category",
+      "state",
+      "fiscal_year_end"
+    ]
+  },
+  {
+    "argv": [
+      "sec",
+      "filings",
+      "AAPL",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "date",
+      "form",
+      "description",
+      "report_date",
+      "company",
+      "accession",
+      "url"
+    ]
+  }
+]

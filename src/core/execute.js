@@ -19,6 +19,7 @@ export async function execute(cmd, args, opts = {}) {
     env: {},
     concurrency: opts.concurrency,
     ua: cmd.ua,
+    rate: opts.rate ?? cmd.rateLimit,
     browserFetch: !!opts.viaBrowser || cmd.auth === 'browser' || cmd.auth === 'cookie',
     log: opts.log,
     trace: opts.verbose ? (t) => { trace.push(t); opts.log?.(`step ${t.index + 1} ${t.step}: ${t.ms} ms -> ${t.size}`); } : null,
@@ -35,7 +36,7 @@ export async function execute(cmd, args, opts = {}) {
   try {
     if (typeof cmd.run === 'function') {
       const { request } = await import('./http.js');
-      data = await cmd.run(args, { ...ctx, request, steps: (s, d) => runSteps(s, d, ctx) });
+      data = await cmd.run(args, { ...ctx, request: (r) => request({ rate: ctx.rate, ...r }), steps: (s, d) => runSteps(s, d, ctx) });
     } else {
       data = await runSteps(cmd.pipeline, undefined, ctx);
     }

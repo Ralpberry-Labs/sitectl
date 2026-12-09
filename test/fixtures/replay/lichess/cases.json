@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "lichess",
+      "user",
+      "penguingim1"
+    ],
+    "minRows": 1,
+    "columns": [
+      "username",
+      "title",
+      "bullet",
+      "blitz"
+    ]
+  },
+  {
+    "argv": [
+      "lichess",
+      "top",
+      "blitz",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "username",
+      "title",
+      "rating"
+    ]
+  }
+]

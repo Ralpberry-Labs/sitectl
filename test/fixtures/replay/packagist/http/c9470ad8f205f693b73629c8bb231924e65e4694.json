@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://packagist.org/packages/laravel/framework.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "{\"package\":{\"name\":\"laravel/framework\",\"description\":\"The Laravel Framework.\",\"time\":\"2013-01-10T21:31:35+00:00\",\"maintainers\":[{\"name\":\"taylorotwell\",\"avatar_url\":\"https://www.gravatar.com/avatar/3074e5279656dc3b82e00ea7ba28e24824b7b5e1a3390927d45291a7c6c1faab?d=identicon\"}],\"type\":\"library\",\"repository\":\"https://github.com/laravel/framework\",\"github_stars\":35406,\"github_watchers\":941,\"github_forks\":12216,\"github_open_issues\":97,\"language\":\"PHP\",\"dependents\":21848,\"suggesters\":443,\"downloads\":{\"total\":648394140,\"monthly\":31659276,\"daily\":1366463},\"favers\":35896}}"
+}

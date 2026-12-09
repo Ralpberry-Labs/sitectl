@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://gitlab.com/api/v4/projects/inkscape%2Finkscape?license=true",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "etag": "W/\"8b275a7f0811b8eee98771da5f091212\""
+ },
+ "text": "{\"id\":3472737,\"description\":\"Inkscape vector image editor\",\"name\":\"inkscape\",\"name_with_namespace\":\"Inkscape / inkscape\",\"path\":\"inkscape\",\"path_with_namespace\":\"inkscape/inkscape\",\"created_at\":\"2017-06-09T14:16:35.615Z\",\"default_branch\":\"master\",\"tag_list\":[\"C++\",\"GTK4\",\"gtkmm\",\"hacktoberfest\",\"svg\",\"vectorgraphics\"],\"topics\":[\"C++\",\"GTK4\",\"gtkmm\",\"hacktoberfest\",\"svg\",\"vectorgraphics\"],\"ssh_url_to_repo\":\"git@gitlab.com:inkscape/inkscape.git\",\"http_url_to_repo\":\"https://gitlab.com/inkscape/inkscape.git\",\"web_url\":\"https://gitlab.com/inkscape/inkscape\",\"readme_url\":\"https://gitlab.com/inkscape/inkscape/-/blob/master/README.md\",\"forks_count\":2097,\"license_url\":\"https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING\",\"license\":{\"key\":\"other\",\"name\":\"Other\",\"nickname\":\"LICENSE\",\"html_url\":null,\"source_url\":null},\"avatar_url\":\"https://gitlab.com/uploads/-/system/project/avatar/3472737/inkscape.png?v=1796803400\",\"star_count\":4032,\"last_activity_at\":\"2026-12-09T08:03:20.393Z\",\"visibility\":\"public\",\"namespace\":{\"id\":470642,\"name\":\"Inkscape\",\"path\":\"inkscape\",\"kind\":\"group\",\"full_path\":\"inkscape\",\"parent_id\":null,\"avatar_url\":\"/uploads/-/system/group/avatar/470642/inkscape.png?v=1761414213\",\"web_url\":\"https://gitlab.com/groups/inkscape\"}}"
+}

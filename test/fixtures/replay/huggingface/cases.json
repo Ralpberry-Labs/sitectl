@@ -1,0 +1,100 @@
+[
+  {
+    "argv": [
+      "huggingface",
+      "models",
+      "llama",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "id",
+      "task",
+      "library",
+      "downloads"
+    ]
+  },
+  {
+    "argv": [
+      "huggingface",
+      "models",
+      "--task",
+      "text-to-image",
+      "--order",
+      "likes",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "id",
+      "task",
+      "library",
+      "downloads"
+    ]
+  },
+  {
+    "argv": [
+      "huggingface",
+      "model",
+      "openai-community/gpt2"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "author",
+      "task",
+      "library"
+    ]
+  },
+  {
+    "argv": [
+      "huggingface",
+      "datasets",
+      "wiki",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "id",
+      "downloads",
+      "likes",
+      "updated"
+    ]
+  },
+  {
+    "argv": [
+      "huggingface",
+      "spaces",
+      "chat",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "id",
+      "sdk",
+      "likes",
+      "created"
+    ]
+  },
+  {
+    "argv": [
+      "huggingface",
+      "papers",
+      "--date",
+      "2026-12-01",
+      "--limit",
+      "3"
+    ],
+    "minRows": 3,
+    "columns": [
+      "title",
+      "upvotes",
+      "comments",
+      "published"
+    ]
+  }
+]
