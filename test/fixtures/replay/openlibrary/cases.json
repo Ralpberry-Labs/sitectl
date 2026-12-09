@@ -1,0 +1,57 @@
+[
+  {
+    "argv": [
+      "openlibrary",
+      "search",
+      "the hobbit",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "author",
+      "year",
+      "editions",
+      "rating",
+      "isbn",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "openlibrary",
+      "book",
+      "9780261103344"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "subtitle",
+      "authors",
+      "publishers",
+      "published",
+      "subjects",
+      "cover",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "openlibrary",
+      "author",
+      "tolkien",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "born",
+      "died",
+      "works",
+      "top_work",
+      "url"
+    ]
+  }
+]

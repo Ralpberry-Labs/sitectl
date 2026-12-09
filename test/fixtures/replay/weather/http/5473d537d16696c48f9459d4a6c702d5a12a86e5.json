@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://api.open-meteo.com/v1/forecast?latitude=51.50853&longitude=-0.12574&current=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Cis_day&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&timezone=auto",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "x-ratelimit-remaining": "599.0"
+ },
+ "text": "{\"latitude\":51.51147,\"longitude\":-0.13078308,\"generationtime_ms\":0.17821788787841797,\"utc_offset_seconds\":0,\"timezone\":\"Europe/London\",\"timezone_abbreviation\":\"GMT\",\"elevation\":23.0,\"current_units\":{\"time\":\"iso8601\",\"interval\":\"seconds\",\"temperature_2m\":\"°C\",\"apparent_temperature\":\"°C\",\"relative_humidity_2m\":\"%\",\"weather_code\":\"wmo code\",\"wind_speed_10m\":\"km/h\",\"wind_direction_10m\":\"°\",\"precipitation\":\"mm\",\"is_day\":\"\"},\"current\":{\"time\":\"2026-12-09T08:30\",\"interval\":900,\"temperature_2m\":10.6,\"apparent_temperature\":8.3,\"relative_humidity_2m\":89,\"weather_code\":51,\"wind_speed_10m\":14.0,\"wind_direction_10m\":276,\"precipitation\":0.10,\"is_day\":1}}"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "argv": [
+      "fx",
+      "rates",
+      "--base",
+      "EUR",
+      "--symbols",
+      "USD,GBP,JPY"
+    ],
+    "minRows": 1,
+    "columns": [
+      "currency",
+      "rate",
+      "base",
+      "date"
+    ]
+  },
+  {
+    "argv": [
+      "fx",
+      "convert",
+      "100",
+      "USD",
+      "EUR"
+    ],
+    "minRows": 1,
+    "columns": [
+      "amount",
+      "from",
+      "result",
+      "to",
+      "rate",
+      "date"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "argv": [
+      "npm",
+      "search",
+      "react",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "name",
+      "version",
+      "description"
+    ]
+  },
+  {
+    "argv": [
+      "npm",
+      "info",
+      "left-pad"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "license"
+    ]
+  },
+  {
+    "argv": [
+      "npm",
+      "downloads",
+      "express"
+    ],
+    "minRows": 1,
+    "columns": [
+      "day",
+      "downloads"
+    ]
+  }
+]

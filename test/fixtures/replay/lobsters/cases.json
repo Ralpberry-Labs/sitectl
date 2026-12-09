@@ -1,0 +1,33 @@
+[
+  {
+    "argv": [
+      "lobsters",
+      "hot",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "score",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "lobsters",
+      "tag",
+      "rust",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "score",
+      "url"
+    ]
+  }
+]

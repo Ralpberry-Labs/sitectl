@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50771154.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"tech234a\",\"descendants\":19,\"id\":50771154,\"kids\":[50818339,50818379,50819539,50819960,50818543,50819461,50819504,50818880],\"score\":120,\"time\":1796455602,\"title\":\"Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256\",\"type\":\"story\",\"url\":\"https://twitter.com/paulmillr/status/2129049156719427881\"}"
+}

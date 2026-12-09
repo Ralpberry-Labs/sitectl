@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "pypi",
+      "info",
+      "six"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "summary"
+    ]
+  },
+  {
+    "argv": [
+      "pypi",
+      "releases",
+      "six",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "version",
+      "released",
+      "files"
+    ]
+  }
+]

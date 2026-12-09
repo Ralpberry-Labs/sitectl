@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://archive.org/wayback/available?url=example.com",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "{\"url\": \"example.com\", \"archived_snapshots\": {\"closest\": {\"status\": \"200\", \"available\": true, \"url\": \"http://web.archive.org/web/20261209075403/https://example.com/\", \"timestamp\": \"20261209075403\"}}}"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "argv": [
+      "dictionary",
+      "define",
+      "serendipity",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "word",
+      "phonetic",
+      "part",
+      "definition",
+      "synonyms"
+    ]
+  }
+]

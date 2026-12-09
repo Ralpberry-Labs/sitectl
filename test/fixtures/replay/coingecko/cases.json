@@ -1,0 +1,54 @@
+[
+  {
+    "argv": [
+      "coingecko",
+      "price",
+      "bitcoin",
+      "ethereum"
+    ],
+    "minRows": 1,
+    "columns": [
+      "coin",
+      "price",
+      "change_24h",
+      "market_cap",
+      "volume_24h"
+    ]
+  },
+  {
+    "argv": [
+      "coingecko",
+      "top",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "symbol",
+      "name",
+      "price",
+      "change_24h",
+      "market_cap",
+      "id"
+    ]
+  },
+  {
+    "argv": [
+      "coingecko",
+      "trending",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "symbol",
+      "name",
+      "market_cap_rank",
+      "price_usd",
+      "change_24h",
+      "id"
+    ]
+  }
+]

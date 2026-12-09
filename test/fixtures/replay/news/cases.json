@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "news",
+      "top",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "date",
+      "url",
+      "summary",
+      "source"
+    ]
+  },
+  {
+    "argv": [
+      "news",
+      "search",
+      "open source",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "date",
+      "url",
+      "summary",
+      "source"
+    ]
+  }
+]

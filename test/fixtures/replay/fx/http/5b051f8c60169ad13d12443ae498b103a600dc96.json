@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "url": "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD%2CGBP%2CJPY",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"b46dacea40682f3a9934c8f38a409c39\"",
+  "link": "<https://api.frankfurter.dev/v2/rates>; rel=\"successor-version\""
+ },
+ "text": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-08\",\"rates\":{\"GBP\":0.8349,\"JPY\":174.25,\"USD\":1.0846}}"
+}

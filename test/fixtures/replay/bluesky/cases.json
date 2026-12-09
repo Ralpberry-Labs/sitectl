@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "bluesky",
+      "profile",
+      "bsky.app"
+    ],
+    "minRows": 1,
+    "columns": [
+      "handle",
+      "name",
+      "followers",
+      "following",
+      "posts",
+      "joined",
+      "bio",
+      "did",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "bluesky",
+      "search",
+      "rust lang",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "author",
+      "text",
+      "likes",
+      "reposts",
+      "replies",
+      "age",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "bluesky",
+      "users",
+      "science",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "handle",
+      "name",
+      "bio",
+      "url"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50813672.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"tptacek\",\"descendants\":124,\"id\":50813672,\"kids\":[50820107,50816123,50818930,50817517,50816836,50817008,50818004,50819229,50818414,50815187,50816487,50819971,50814744,50814861,50816537,50813906,50816079,50815190,50814870,50814924,50818962,50817158,50817690,50815686,50817920,50817216,50816961,50814954,50818308,50815604,50818945,50815881,50816596],\"score\":336,\"time\":1796759850,\"title\":\"Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad\",\"type\":\"story\",\"url\":\"https://web.eecs.umich.edu/~paulgrub/essay.html\"}"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "wikipedia",
+      "search",
+      "alan turing",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "words",
+      "snippet",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "wikipedia",
+      "summary",
+      "Alan Turing"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "description",
+      "extract",
+      "type",
+      "updated",
+      "image",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "wikipedia",
+      "onthisday",
+      "--date",
+      "07-20",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "year",
+      "text",
+      "url"
+    ]
+  }
+]

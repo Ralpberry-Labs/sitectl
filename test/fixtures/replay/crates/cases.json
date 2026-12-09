@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "crates",
+      "search",
+      "http",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "name",
+      "version",
+      "downloads"
+    ]
+  },
+  {
+    "argv": [
+      "crates",
+      "info",
+      "cfg-if"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "version",
+      "downloads"
+    ]
+  }
+]

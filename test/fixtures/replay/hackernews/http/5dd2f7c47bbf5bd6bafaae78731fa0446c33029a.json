@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50813095.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"lnivlac\",\"descendants\":93,\"id\":50813095,\"kids\":[50814371,50814045,50814573,50815302,50817067,50817161,50816534,50815163,50813408,50815279,50814078,50816236,50819652,50815878,50816480,50815485,50816130,50813428,50813497,50813779,50815591,50814343],\"score\":390,\"time\":1796757550,\"title\":\"Vega\",\"type\":\"story\",\"url\":\"https://www.nianticspatial.com/blog/vega\"}"
+}

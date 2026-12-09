@@ -1,0 +1,50 @@
+[
+  {
+    "argv": [
+      "github",
+      "repo",
+      "nodejs/node"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "stars",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "github",
+      "search",
+      "cli",
+      "--language",
+      "go",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "name",
+      "stars",
+      "language",
+      "description"
+    ]
+  },
+  {
+    "argv": [
+      "github",
+      "contributors",
+      "nodejs/node",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "login",
+      "contributions",
+      "url"
+    ]
+  }
+]

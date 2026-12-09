@@ -1,0 +1,31 @@
+{
+  "name": "sitectl",
+  "version": "1.0.0",
+  "description": "Turn any website into a fast, scriptable command. Zero dependencies. Adapters, scraping, Chrome automation over CDP, MCP server and HTTP API for AI agents.",
+  "type": "module",
+  "bin": { "sitectl": "bin/sitectl.js" },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./html": "./src/html/select.js",
+    "./expr": "./src/core/expr.js"
+  },
+  "files": ["bin/", "src/", "adapters/", "docs/", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-concurrency=8 'test/unit/**/*.test.js'",
+    "test:e2e": "node --test --test-concurrency=1 'test/e2e/**/*.test.js'",
+    "test:live": "node scripts/live-check.js",
+    "test:all": "npm test && npm run test:e2e",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude='test/**' 'test/unit/**/*.test.js'",
+    "bench": "node bench/run.js",
+    "lint": "node bin/sitectl.js adapter check -f plain",
+    "check": "npm run lint && npm test"
+  },
+  "keywords": ["cli", "scraper", "web-scraping", "browser-automation", "cdp", "chrome", "mcp", "ai-agents", "adapters", "hackernews", "github", "reddit", "json", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/Ralpberry-Labs/sitectl.git" },
+  "homepage": "https://github.com/Ralpberry-Labs/sitectl#readme",
+  "bugs": "https://github.com/Ralpberry-Labs/sitectl/issues",
+  "license": "MIT",
+  "author": "Ralpberry Labs"
+}

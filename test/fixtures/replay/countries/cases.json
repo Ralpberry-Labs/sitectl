@@ -1,0 +1,53 @@
+[
+  {
+    "argv": [
+      "countries",
+      "info",
+      "japan"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "official",
+      "code",
+      "capital",
+      "region",
+      "subregion",
+      "area_km2",
+      "languages",
+      "currencies",
+      "calling_code",
+      "landlocked",
+      "un_member",
+      "flag",
+      "map"
+    ]
+  },
+  {
+    "argv": [
+      "countries",
+      "list",
+      "--region",
+      "oceania",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "name",
+      "official",
+      "code",
+      "capital",
+      "region",
+      "subregion",
+      "area_km2",
+      "languages",
+      "currencies",
+      "calling_code",
+      "landlocked",
+      "un_member",
+      "flag",
+      "map"
+    ]
+  }
+]

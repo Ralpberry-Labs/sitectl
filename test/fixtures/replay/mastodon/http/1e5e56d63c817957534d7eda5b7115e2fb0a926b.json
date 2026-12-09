@@ -1,0 +1,12 @@
+{
+ "method": "GET",
+ "url": "https://mastodon.social/api/v1/trends/tags?limit=3",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"e658ca3270a89ab471a9675c99c345c1\"",
+  "link": "<https://mastodon.social/api/v1/trends/tags?limit=3&offset=3>; rel=\"next\"",
+  "x-ratelimit-remaining": "298"
+ },
+ "text": "[{\"id\":\"22418179\",\"name\":\"TimeTravelingMovies\",\"url\":\"https://mastodon.social/tags/timetravelingmovies\",\"history\":[{\"day\":\"1796774400\",\"accounts\":\"74\",\"uses\":\"372\"},{\"day\":\"1796688000\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796601600\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796515200\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796428800\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796342400\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796256000\",\"accounts\":\"0\",\"uses\":\"0\"}]},{\"id\":\"7407242\",\"name\":\"FediTree\",\"url\":\"https://mastodon.social/tags/feditree\",\"history\":[{\"day\":\"1796774400\",\"accounts\":\"59\",\"uses\":\"67\"},{\"day\":\"1796688000\",\"accounts\":\"127\",\"uses\":\"146\"},{\"day\":\"1796601600\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796515200\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796428800\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796342400\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796256000\",\"accounts\":\"0\",\"uses\":\"0\"}]},{\"id\":\"1129247\",\"name\":\"frankmiller\",\"url\":\"https://mastodon.social/tags/frankmiller\",\"history\":[{\"day\":\"1796774400\",\"accounts\":\"25\",\"uses\":\"27\"},{\"day\":\"1796688000\",\"accounts\":\"97\",\"uses\":\"111\"},{\"day\":\"1796601600\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796515200\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796428800\",\"accounts\":\"0\",\"uses\":\"0\"},{\"day\":\"1796342400\",\"accounts\":\"1\",\"uses\":\"1\"},{\"day\":\"1796256000\",\"accounts\":\"0\",\"uses\":\"0\"}]}]"
+}

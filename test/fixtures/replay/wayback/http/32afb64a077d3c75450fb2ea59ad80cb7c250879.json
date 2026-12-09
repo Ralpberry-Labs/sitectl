@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://web.archive.org/cdx/search/cdx?url=example.com&output=json&collapse=digest&limit=3&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Clength",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "text": "[[\"timestamp\",\"original\",\"statuscode\",\"mimetype\",\"length\"],\n[\"20020120142510\",\"http://example.com:80/\",\"200\",\"text/html\",\"1792\"],\n[\"20020328012821\",\"http://www.example.com:80/\",\"200\",\"text/html\",\"481\"],\n[\"20030207055228\",\"http://www.example.com:80/\",\"200\",\"text/html\",\"525\"]]\n"
+}

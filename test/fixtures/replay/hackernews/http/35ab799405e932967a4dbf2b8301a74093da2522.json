@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50819142.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"signa11\",\"descendants\":8,\"id\":50819142,\"kids\":[50820055,50819432],\"score\":39,\"time\":1796797727,\"title\":\"The Intel 8087 chip: logarithm algorithms\",\"type\":\"story\",\"url\":\"http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html\"}"
+}

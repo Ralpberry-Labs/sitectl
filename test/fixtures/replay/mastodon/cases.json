@@ -1,0 +1,54 @@
+[
+  {
+    "argv": [
+      "mastodon",
+      "trending",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "author",
+      "text",
+      "boosts",
+      "favs",
+      "replies",
+      "age",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "mastodon",
+      "tags",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "tag",
+      "uses_today",
+      "accounts_today",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "mastodon",
+      "tag",
+      "rust",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "author",
+      "text",
+      "boosts",
+      "favs",
+      "replies",
+      "age",
+      "url"
+    ]
+  }
+]

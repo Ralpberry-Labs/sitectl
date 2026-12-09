@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=1&language=en&format=json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"results\":[{\"id\":2643743,\"name\":\"London\",\"latitude\":51.50853,\"longitude\":-0.12574,\"elevation\":25.0,\"feature_code\":\"PPLC\",\"country_code\":\"GB\",\"admin1_id\":6269131,\"admin2_id\":2648110,\"timezone\":\"Europe/London\",\"population\":8961989,\"country_id\":2635167,\"country\":\"United Kingdom\",\"admin1\":\"England\",\"admin2\":\"Greater London\"}],\"generationtime_ms\":0.2322197}"
+}

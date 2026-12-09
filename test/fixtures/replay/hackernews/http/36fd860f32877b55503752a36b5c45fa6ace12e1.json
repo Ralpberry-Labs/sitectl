@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50818663.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"datruck\",\"descendants\":28,\"id\":50818663,\"kids\":[50819476,50819474,50819919,50819832,50819814,50819880,50819966,50820089,50819715],\"score\":69,\"time\":1796792886,\"title\":\"Kodak Revives Microfilm for Long-Term Records Preservation\",\"type\":\"story\",\"url\":\"https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/\"}"
+}

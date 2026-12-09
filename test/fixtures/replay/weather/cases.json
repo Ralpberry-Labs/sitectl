@@ -1,0 +1,42 @@
+[
+  {
+    "argv": [
+      "weather",
+      "now",
+      "London"
+    ],
+    "minRows": 1,
+    "columns": [
+      "place",
+      "time",
+      "condition",
+      "temperature",
+      "feels_like",
+      "humidity",
+      "wind",
+      "precipitation",
+      "daylight",
+      "timezone"
+    ]
+  },
+  {
+    "argv": [
+      "weather",
+      "forecast",
+      "Tokyo",
+      "--days",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "date",
+      "condition",
+      "min",
+      "max",
+      "rain_chance",
+      "precipitation",
+      "wind",
+      "place"
+    ]
+  }
+]

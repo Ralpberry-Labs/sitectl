@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=alan+turing&srlimit=3&format=json&utf8=1",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"batchcomplete\":\"\",\"continue\":{\"sroffset\":3,\"continue\":\"-||\"},\"query\":{\"searchinfo\":{\"totalhits\":2401,\"suggestion\":\"alan touring\",\"suggestionsnippet\":\"alan touring\"},\"search\":[{\"ns\":0,\"title\":\"Alan Turing\",\"pageid\":1208,\"size\":176905,\"wordcount\":16802,\"snippet\":\"apologised for the &quot;appalling way [<span class=\\\"searchmatch\\\">Turing</span>] was treated&quot;, and Queen Elizabeth II granted <span class=\\\"searchmatch\\\">Turing</span> a pardon in 2013. The <span class=\\\"searchmatch\\\">Alan</span> <span class=\\\"searchmatch\\\">Turing</span> law refers to part of a 2017\",\"timestamp\":\"2026-12-05T11:11:35Z\"},{\"ns\":0,\"title\":\"Turing Award\",\"pageid\":31093,\"size\":80653,\"wordcount\":3706,\"snippet\":\"Staff (2014). &quot;ACM&#039;s <span class=\\\"searchmatch\\\">Turing</span> Award prize raised to $1 million&quot;. Communications of the ACM. 57 (12): 20. doi:10.1145/2685372. &quot;A. M. <span class=\\\"searchmatch\\\">Turing</span> Award&quot;. Association\",\"timestamp\":\"2026-11-29T06:13:41Z\"},{\"ns\":0,\"title\":\"Alan Turing: The Enigma\",\"pageid\":54756168,\"size\":5447,\"wordcount\":384,\"snippet\":\"Annotated <span class=\\\"searchmatch\\\">Turing</span> (2008) Prof: <span class=\\\"searchmatch\\\">Alan</span> <span class=\\\"searchmatch\\\">Turing</span> Decoded (2015) The <span class=\\\"searchmatch\\\">Turing</span> Guide (2017) &quot;<span class=\\\"searchmatch\\\">Alan</span> <span class=\\\"searchmatch\\\">Turing</span>: The Enigma&quot;. <span class=\\\"searchmatch\\\">turing</span>.org.uk. Retrieved 3 August 2017. &quot;<span class=\\\"searchmatch\\\">Alan</span> Turing:\",\"timestamp\":\"2026-11-08T05:47:39Z\"}]}}"
+}

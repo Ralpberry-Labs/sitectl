@@ -1,0 +1,33 @@
+[
+  {
+    "argv": [
+      "devto",
+      "top",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "author",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "devto",
+      "user",
+      "ben",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "title",
+      "author",
+      "url"
+    ]
+  }
+]

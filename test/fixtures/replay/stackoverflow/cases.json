@@ -1,0 +1,36 @@
+[
+  {
+    "argv": [
+      "stackoverflow",
+      "search",
+      "merge dataframes",
+      "--tagged",
+      "pandas",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "id",
+      "title",
+      "score",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "stackoverflow",
+      "hot",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "id",
+      "title",
+      "url"
+    ]
+  }
+]

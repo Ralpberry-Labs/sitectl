@@ -1,0 +1,33 @@
+[
+  {
+    "argv": [
+      "dockerhub",
+      "search",
+      "nginx",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "rank",
+      "name",
+      "stars",
+      "pulls"
+    ]
+  },
+  {
+    "argv": [
+      "dockerhub",
+      "tags",
+      "hello-world",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "tag",
+      "size",
+      "pushed"
+    ]
+  }
+]

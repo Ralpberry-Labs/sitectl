@@ -1,0 +1,40 @@
+[
+  {
+    "argv": [
+      "arxiv",
+      "search",
+      "diffusion models",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "title",
+      "authors",
+      "category",
+      "published",
+      "summary",
+      "url"
+    ]
+  },
+  {
+    "argv": [
+      "arxiv",
+      "recent",
+      "cs.AI",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "id",
+      "title",
+      "authors",
+      "category",
+      "published",
+      "summary",
+      "url"
+    ]
+  }
+]

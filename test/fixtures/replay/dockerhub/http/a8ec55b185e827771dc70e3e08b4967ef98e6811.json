@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://hub.docker.com/v2/search/repositories/?query=nginx&page_size=3",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "x-ratelimit-remaining": "178"
+ },
+ "text": "{\"count\":297555,\"next\":\"https://hub.docker.com/v2/search/repositories/?page=2\\u0026page_size=3\\u0026query=nginx\",\"previous\":\"\",\"results\":[{\"repo_name\":\"nginx\",\"short_description\":\"Official build of Nginx.\",\"star_count\":21444,\"pull_count\":13685161782,\"repo_owner\":\"\",\"is_automated\":false,\"is_official\":true},{\"repo_name\":\"nginx/nginx-ingress\",\"short_description\":\"NGINX and  NGINX Plus Ingress Controllers for Kubernetes\",\"star_count\":124,\"pull_count\":1089260460,\"repo_owner\":\"\",\"is_automated\":false,\"is_official\":false},{\"repo_name\":\"nginx/nginx-prometheus-exporter\",\"short_description\":\"NGINX Prometheus Exporter for NGINX and NGINX Plus\",\"star_count\":53,\"pull_count\":93230798,\"repo_owner\":\"\",\"is_automated\":false,\"is_official\":false}]}\n"
+}

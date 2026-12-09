@@ -1,0 +1,34 @@
+[
+  {
+    "argv": [
+      "bbc",
+      "news",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "date",
+      "url",
+      "summary"
+    ]
+  },
+  {
+    "argv": [
+      "bbc",
+      "news",
+      "--section",
+      "technology",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "title",
+      "date",
+      "url",
+      "summary"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "url": "https://api.frankfurter.dev/v1/latest?amount=100&from=USD&to=EUR",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"b46dacea40682f3a9934c8f38a409c39\"",
+  "link": "<https://api.frankfurter.dev/v2/rates>; rel=\"successor-version\""
+ },
+ "text": "{\"amount\":100.0,\"base\":\"USD\",\"date\":\"2026-12-08\",\"rates\":{\"EUR\":92.2}}"
+}

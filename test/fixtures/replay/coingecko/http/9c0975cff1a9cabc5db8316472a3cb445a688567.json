@@ -1,0 +1,10 @@
+{
+ "method": "GET",
+ "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum&vs_currencies=usd&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8",
+  "etag": "W/\"ac7bb33ef118075092d30612f2d76847\""
+ },
+ "text": "{\"bitcoin\":{\"usd\":48284,\"usd_market_cap\":941877330325.3478,\"usd_24h_vol\":30465125885.946407,\"usd_24h_change\":1.7663831560244827},\"ethereum\":{\"usd\":1441.49,\"usd_market_cap\":176319886650.2076,\"usd_24h_vol\":10288988981.86054,\"usd_24h_change\":0.29410985344338836}}"
+}

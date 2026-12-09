@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "url": "https://hacker-news.firebaseio.com/v0/item/50818064.json",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "text": "{\"by\":\"droidjj\",\"descendants\":87,\"id\":50818064,\"kids\":[50818233,50818670,50819686,50819382,50818184,50818647,50818086,50818459,50819606,50818364,50818510,50818208,50819941,50820084,50818540,50818498,50818673,50818788,50818240,50819707,50819826,50819087,50818205,50818215,50818481],\"score\":253,\"time\":1796787024,\"title\":\"Anneal – Formal verification for Rust programs in Lean 4\",\"type\":\"story\",\"url\":\"https://github.com/google/anneal\"}"
+}

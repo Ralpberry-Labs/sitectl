@@ -1,0 +1,33 @@
+[
+  {
+    "argv": [
+      "endoflife",
+      "product",
+      "nodejs",
+      "--limit",
+      "3"
+    ],
+    "minRows": 1,
+    "columns": [
+      "cycle",
+      "released",
+      "latest",
+      "support",
+      "eol",
+      "lts",
+      "status"
+    ]
+  },
+  {
+    "argv": [
+      "endoflife",
+      "list",
+      "--match",
+      "sql"
+    ],
+    "minRows": 1,
+    "columns": [
+      "product"
+    ]
+  }
+]

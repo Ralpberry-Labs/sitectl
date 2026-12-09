@@ -1,0 +1,6 @@
+[
+  { "argv": ["hackernews", "top", "--limit", "3"], "minRows": 3, "columns": ["rank", "id", "title", "score", "author", "url"] },
+  { "argv": ["hackernews", "search", "sqlite", "--limit", "3"], "minRows": 3, "columns": ["id", "title", "points", "author", "url"] },
+  { "argv": ["hackernews", "user", "pg"], "minRows": 1, "columns": ["id", "karma", "created"] },
+  { "argv": ["hackernews", "item", "1", "--limit", "3"], "minRows": 2, "columns": ["depth", "author", "text"] }
+]
